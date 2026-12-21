@@ -120,7 +120,7 @@ async function pageURL(name){
   if (!BUF[b]) BUF[b] = await (await fetch('b' + b + '.bin')).arrayBuffer();
   return URL.createObjectURL(new Blob([BUF[b].slice(off, off + len)], {type: 'image/webp'}));
 }
-let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [];
+let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [], IO = null;
 
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')); };
@@ -177,12 +177,20 @@ async function open(s){
   document.getElementById('rname').textContent = 'سورة ' + s.name;
   const box = document.getElementById('pages');
   box.innerHTML = '';
+  if (IO) { IO.disconnect(); IO = null; }
+  IO = new IntersectionObserver(async entries => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const im = en.target.querySelector('img');
+      if (im && !im.getAttribute('src')) { const u = await pageURL(im.dataset.name); if (u) im.src = u; }
+      IO.unobserve(en.target);
+    }
+  }, {rootMargin: '1200px 0px'});
   for (let i = 0; i < s.pagesList.length; i++) {
-    const src = await pageURL(s.pagesList[i]);
-    if (!src) continue;
     const wrap = document.createElement('div');
     wrap.className = 'pg'; wrap.dataset.i = i;
-    wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div><img src="' + src + '" alt="صفحة ' + (i+1) + '">';
+    wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div><img data-name="' + s.pagesList[i] + '" alt="صفحة ' + (i+1) + '">';
+    IO.observe(wrap);
     let ty = 0, lastTap = 0;
     wrap.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
     wrap.onclick = e => {
