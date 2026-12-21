@@ -1,4 +1,4 @@
-# trigger: full audio build 2026-12-21
+# trigger: full audio build 2026-12-21b
 name: build-apk
 on:
   workflow_dispatch:
@@ -16,16 +16,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: SDK packages
-        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+      - name: Android SDK
+        run: |
+          set -e
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          (yes | sdkmanager --licenses > /dev/null) || true
+          sdkmanager "platforms;android-33" "build-tools;33.0.2" > /dev/null
+          ls "$ANDROID_HOME/build-tools"
+          ls "$ANDROID_HOME/platforms"
       - name: Project sources
         run: |
           set -e
           mkdir -p apk/app/src/main/java/com/sheta/asbab apk/app/src/main/res/values
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            mkdir -p "apk/app/src/main/res/mipmap-${d%%:*}"
-            convert -size "${d##*:}x${d##*:}" xc:'#12446f' -fill '#f59e0b' -draw "polygon $(( ${d##*:} / 2 )),$(( ${d##*:} / 6 )) $(( ${d##*:} * 5 / 6 )),$(( ${d##*:} / 2 )) $(( ${d##*:} / 2 )),$(( ${d##*:} * 5 / 6 )) $(( ${d##*:} / 6 )),$(( ${d##*:} / 2 ))" "apk/app/src/main/res/mipmap-${d%%:*}/ic_launcher.png"
+            D="apk/app/src/main/res/mipmap-${d%%:*}"; S="${d##*:}"
+            mkdir -p "$D"
+            convert -size "${S}x${S}" xc:'#12446f' -fill '#f59e0b' -draw "polygon $((S/2)),$((S/6)) $((S*5/6)),$((S/2)) $((S/2)),$((S*5/6)) $((S/6)),$((S/2))" "$D/ic_launcher.png" 2>/dev/null || python3 -c "import struct,zlib;size=int('$S');path='$D/ic_launcher.png';raw=b''.join(b'\x00'+bytes((18,68,111))*size for _ in range(size));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff);open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',size,size,8,2,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))"
           done
           cat > apk/app/src/main/AndroidManifest.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
@@ -120,8 +130,11 @@ jobs:
           JAVA
       - name: Assemble web assets
         run: |
+          set -e
           mkdir -p apk/app/src/main/assets/www
-          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' ./ apk/app/src/main/assets/www/
+          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' --exclude 'ci' --exclude '*.java' --exclude '*.sh' --exclude '*.jks' --exclude 'apk-trigger.yml' --exclude 'STATE.md' --exclude '*.webp' --exclude 'README.md' ./ apk/app/src/main/assets/www/
+          du -sh apk/app/src/main/assets/www
+          ls apk/app/src/main/assets/www | wc -l
       - name: Build and sign
         run: |
           set -e
@@ -135,8 +148,7 @@ jobs:
           "$BT/d8" --lib "$PLAT" --min-api 23 --output build $(find build/classes -name '*.class')
           (cd build && zip -q -j base.apk classes.dex)
           "$BT/zipalign" -f 4 build/base.apk build/aligned.apk
-          keytool -genkeypair -keystore build/ks.jks -alias asbab -storepass asbab123 -keypass asbab123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Asbab Al-Nazul, O=Sheta, C=EG"
-          "$BT/apksigner" sign --ks build/ks.jks --ks-pass pass:asbab123 --key-pass pass:asbab123 --out build/asbab.apk build/aligned.apk
+          "$BT/apksigner" sign --ks "$GITHUB_WORKSPACE/keystore.jks" --ks-pass pass:asbab123 --key-pass pass:asbab123 --out build/asbab.apk build/aligned.apk
           "$BT/apksigner" verify build/asbab.apk
           ls -lh build/asbab.apk
       - name: Publish release
