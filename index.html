@@ -80,7 +80,6 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
     <input id="q" placeholder="دوّر على سورة" autocomplete="off">
     <div id="cont"></div>
     <div id="list"></div>
-    <div class="note">الشرح الصوتي بيتسجل سورة سورة. السور اللي لسه مالهاش شرح، صفحاتها شغالة تتقرأ.</div>
   </div>
 </div>
 
@@ -153,7 +152,7 @@ function renderHome(filter){
     d.className = 'card';
     const meta = s.audio
       ? '<span class="badge">شرح صوتي ' + mmss(s.dur) + '</span>'
-      : '<span class="badge soon">الشرح لسه بيتسجل</span>';
+      : '<span class="badge">صفحات للقراءة</span>';
     d.innerHTML = '<div class="n">' + ar(s.pages) + ' ص</div><div class="t"><b>' + s.name +
       '</b><small>' + meta + '<span>' + ar(s.pages) + ' صفحة ملخص</span></small></div><div class="go">›</div>';
     d.onclick = () => open(s);
@@ -323,7 +322,11 @@ renderHome();
 document.getElementById('q').oninput = e => renderHome(e.target.value);
 try { const _p = new URLSearchParams(location.search); if (_p.get('open')) { const s0 = DATA.surahs.find(x => x.id === _p.get('open')); if (s0) setTimeout(() => open(s0), 60); } } catch(e) {}
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator) {
+  let _reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!_reloaded) { _reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(r => { if (r && r.update) r.update().catch(()=>{}); }).catch(()=>{});
+}
 </script>
 </body>
 </html>
