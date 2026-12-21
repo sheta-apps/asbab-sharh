@@ -31,7 +31,7 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .rbar .nm{flex:1;text-align:center;font-size:18px;font-weight:700}
 .rbar .pc{font-size:14px;opacity:.85;min-width:44px;text-align:left}
 .pages{padding:12px 8px 210px}
-.pg{position:relative;margin:0 auto 12px;max-width:760px}
+.pg{position:relative;margin:0 auto 12px;max-width:760px;scroll-margin-top:62px}
 .pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
 .pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
 .pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(15,92,67,.9);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
@@ -137,7 +137,12 @@ function open(s){
   if (saved > 8 && saved < s.dur - 8) {
     document.getElementById('rtext').textContent = 'هتكمل من ' + mmss(saved) + '؟';
     document.getElementById('resume').classList.add('on');
-    document.getElementById('rgo').onclick = () => { au.currentTime = saved; document.getElementById('resume').classList.remove('on'); au.play().catch(()=>{}); paint(); };
+    document.getElementById('rgo').onclick = () => {
+      au.currentTime = saved; document.getElementById('resume').classList.remove('on'); au.play().catch(()=>{});
+      paint();
+      const i = pageAt(saved); const el = document.querySelector('.pg[data-i="' + i + '"]');
+      if (el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+    };
     document.getElementById('rx').onclick = () => { document.getElementById('resume').classList.remove('on'); };
   }
   setMedia(s);

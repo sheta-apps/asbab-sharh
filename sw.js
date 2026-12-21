@@ -1,4 +1,4 @@
-const CACHE = 'asbab-v1-5600822';
+const CACHE = 'asbab-v1-5601045';
 const FILES = ["./", "./093-01.webp", "./093-02.webp", "./093-03.webp", "./093-04.webp", "./093.mp3", "./108-01.webp", "./108-02.webp", "./108-03.webp", "./108.mp3", "icon-192.png", "icon-512.png", "index.html", "manifest.json", "sw.js"];
 self.addEventListener('install', e => {
   self.skipWaiting();
