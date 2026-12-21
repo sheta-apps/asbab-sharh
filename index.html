@@ -192,14 +192,15 @@ async function open(s){
   for (let i = 0; i < s.pagesList.length; i++) {
     const wrap = document.createElement('div');
     wrap.className = 'pg'; wrap.dataset.i = i;
+    const mIdx = marks.findIndex(m => m[1] === i + 1);
     let chip = '';
-    if (s.audio && marks[i]) {
-      const st = marks[i][0], en2 = (marks[i+1] ? marks[i+1][0] : (s.dur || 0));
+    if (s.audio && mIdx > -1) {
+      const st = marks[mIdx][0], en2 = (marks[mIdx+1] ? marks[mIdx+1][0] : (s.dur || 0));
       chip = '<button class="pp" data-i="' + i + '">▶ ' + mmss(Math.max(0, en2 - st)) + '</button>';
     }
     wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div>' + chip + '<img data-name="' + s.pagesList[i] + '" alt="صفحة ' + (i+1) + '">';
     const ppb = wrap.querySelector('.pp');
-    if (ppb) ppb.onclick = ev => { ev.stopPropagation(); if (!s.audio || !marks[i]) return; seekGlobal(marks[i][0] + 0.05); au.play().catch(()=>{}); paint(); };
+    if (ppb) ppb.onclick = ev => { ev.stopPropagation(); if (!s.audio || mIdx < 0) return; seekGlobal(marks[mIdx][0] + 0.05); au.play().catch(()=>{}); paint(); };
     IO.observe(wrap);
     let ty = 0, lastTap = 0;
     wrap.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
@@ -209,7 +210,7 @@ async function open(s){
       if (now - lastTap < 700) return;            // second tap of a double tap: ignore
       lastTap = now;
       if (e && e.changedTouches && Math.abs(e.changedTouches[0].clientY - ty) > 12) return;  // it was a scroll
-      const m = marks[i];
+      const m = marks.find(x => x[1] === i + 1);
       if (!m) return;
       if (i === pageAt(gTime())) return;    // already explaining this page: don't restart
       seekGlobal(m[0] + 0.05);                // seek only; never pause or reload the audio
@@ -290,7 +291,7 @@ function paint(){
   }
 }
 
-function pageAt(t){ let p = -1; for (let i = 0; i < marks.length; i++) { if (t + 0.15 >= marks[i][0]) p = i; } return p; }
+function pageAt(t){ let p = -1; for (let i = 0; i < marks.length; i++) { if (t + 0.15 >= marks[i][0]) p = i; } return p < 0 ? -1 : (marks[p][1] - 1); }
 
 function save(){ if (cur) try { localStorage.setItem(key(cur.id), String(Math.floor(gTime()))); } catch(e){} }
 
