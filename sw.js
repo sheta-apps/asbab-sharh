@@ -1,5 +1,5 @@
-const CACHE = 'asbab-v1-5601045';
-const FILES = ["./", "./093-01.webp", "./093-02.webp", "./093-03.webp", "./093-04.webp", "./093.mp3", "./108-01.webp", "./108-02.webp", "./108-03.webp", "./108.mp3", "icon-192.png", "icon-512.png", "index.html", "manifest.json", "sw.js"];
+const CACHE = 'asbab-v1-45564228';
+const FILES = ["./", "./002-1.mp3", "./002-2.mp3", "./002-3.mp3", "./093.mp3", "./108.mp3", "./b0.bin", "./b1.bin", "./b2.bin", "./b3.bin", "./b4.bin", "./b5.bin", "./b6.bin", "./b7.bin", "./idx.json", "icon-192.png", "icon-512.png", "index.html", "manifest.json", "sw.js"];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

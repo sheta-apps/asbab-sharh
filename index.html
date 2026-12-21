@@ -8,25 +8,27 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--green:#0f5c43;--green2:#17805d;--green3:#e8f3ee;--cream:#f6f4ec;--card:#fff;--ink:#1d2b25;--mut:#6d7d75;--line:#dfe6e1;--gold:#b8873b}
+:root{--green:#1e7fd8;--green2:#4ba0ee;--green3:#e6f1fd;--cream:#f2f6fb;--card:#fff;--ink:#0b2545;--mut:#5b7392;--line:#cbd5e1;--gold:#f59e0b;--deep:#12446f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--cream);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:18px;line-height:1.65}
+body{background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Noto Naskh Arabic",Cairo,sans-serif;font-size:18px;line-height:1.65}
 button{font-family:inherit}
-header.top{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
+header.top{background:linear-gradient(160deg,var(--deep),var(--green));color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 header.top h1{margin:0;font-size:23px;font-weight:700}
+header.top::after{content:'';display:block;height:3px;margin:12px auto -14px;width:64px;background:var(--gold);border-radius:3px}
 header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .wrap{max-width:780px;margin:0 auto;padding:14px}
-.off{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;color:var(--green);background:var(--green3);border:1px solid #cfe4d9;border-radius:12px;padding:7px 10px;margin-bottom:12px}
+.off{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;color:var(--deep);background:var(--green3);border:1px solid #cfe0f5;border-radius:12px;padding:7px 10px;margin-bottom:12px}
 .off b{font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;align-items:center;gap:12px;margin-bottom:11px;box-shadow:0 10px 22px -20px rgba(15,92,67,.7);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;align-items:center;gap:12px;margin-bottom:11px;box-shadow:0 10px 22px -20px rgba(18,68,111,.55);cursor:pointer}
 .card .n{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:15px;font-weight:700}
 .card .t{flex:1;min-width:0}
 .card .t b{display:block;font-size:21px;font-weight:700}
 .card .t small{color:var(--mut);font-size:13px}
 .card .go{color:var(--green);font-size:20px}
 #reader{display:none}#reader.on{display:block}
-.rbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--green);color:#fff;position:sticky;top:0;z-index:30}
+
+.rbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(160deg,var(--deep),var(--green));color:#fff;position:sticky;top:0;z-index:30}
 .rbar button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:15px}
 .rbar .nm{flex:1;text-align:center;font-size:18px;font-weight:700}
 .rbar .pc{font-size:14px;opacity:.85;min-width:44px;text-align:left}
@@ -34,7 +36,7 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .pg{position:relative;margin:0 auto 12px;max-width:760px;scroll-margin-top:62px}
 .pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
 .pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
-.pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(15,92,67,.9);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
+.pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(18,68,111,.92);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
 .pg.now .lbl{background:var(--gold)}
 .player{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.985);border-top:1px solid var(--line);padding:0 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
 .seek{height:4px;background:var(--line);margin:0 -12px 0;position:relative;cursor:pointer}
@@ -47,11 +49,21 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .who b{display:block;font-size:15px;color:var(--green);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who span{font-size:12.5px;color:var(--mut)}
 .spd{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:9px;padding:5px 9px;font-size:13px;font-weight:700}
-.resume{position:fixed;inset-inline:12px;bottom:120px;z-index:45;background:var(--green);color:#fff;border-radius:14px;padding:10px 13px;font-size:14px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
+.resume{position:fixed;inset-inline:12px;bottom:120px;z-index:45;background:var(--deep);color:#fff;border-radius:14px;padding:10px 13px;font-size:14px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
 .resume.on{display:flex}
 .resume button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:9px;padding:6px 10px;font-size:13px}
 .resume .x{margin-inline-start:auto;background:transparent;font-size:18px;padding:0 4px}
 .note{color:var(--mut);font-size:13px;text-align:center;padding:2px 10px 18px}
+#q{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 14px;font-size:17px;font-family:inherit;color:var(--ink);margin:0 0 11px}
+.badge{font-size:11.5px;border-radius:8px;padding:2px 7px;background:var(--green3);color:var(--green);font-weight:700}
+.badge.soon{background:#f3efe4;color:#9a8354}
+.card .t small{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.contcard{background:linear-gradient(160deg,var(--deep),var(--green));color:#fff;border-radius:16px;padding:13px 15px;margin-bottom:12px;display:none;align-items:center;gap:11px;cursor:pointer}
+.contcard.on{display:flex}
+.contcard b{display:block;font-size:17px}
+.contcard small{opacity:.85;font-size:12.5px}
+.contcard .pb{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:16px}
+.soonbox{background:#fdf8ec;border:1px solid #efe2c6;color:#7d6531;border-radius:12px;padding:10px 13px;font-size:14px;margin:10px 8px 0;text-align:center}
 </style>
 </head>
 <body>
@@ -63,8 +75,10 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
   </header>
   <div class="wrap">
     <div class="off" id="offbar"><b>محفوظ جوّه التطبيق</b> — يشتغل من غير نت خالص</div>
+    <input id="q" placeholder="دوّر على سورة" autocomplete="off">
+    <div id="cont"></div>
     <div id="list"></div>
-    <div class="note">العينة دي سورتين بس: الضحى والكوثر. لو الأسلوب عاجبك، هكمّل باقي السور بنفس الطريقة.</div>
+    <div class="note">الشرح الصوتي بيتسجل سورة سورة. السور اللي لسه مالهاش شرح، صفحاتها شغالة تتقرأ.</div>
   </div>
 </div>
 
@@ -95,57 +109,123 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 <audio id="au" preload="auto" playsinline></audio>
 
 <script>
-const DATA = {"surahs": [{"id": "093", "name": "الضحى", "pages": 4, "mawaadi": 7, "pagesList": ["093-01.webp", "093-02.webp", "093-03.webp", "093-04.webp"], "audio": "093.mp3", "dur": 596.2, "marks": [[0.0, 1], [66.92, 2], [279.92, 3], [446.72, 4]]}, {"id": "108", "name": "الكوثر", "pages": 3, "mawaadi": 3, "pagesList": ["108-01.webp", "108-02.webp", "108-03.webp"], "audio": "108.mp3", "dur": 282.72, "marks": [[0.0, 1], [38.56, 2], [204.68, 3]]}]};
+const DATA = {"surahs": [{"id": "002", "n": 2, "name": "البقرة", "pages": 23, "pagesList": ["002-01.webp", "002-02.webp", "002-03.webp", "002-04.webp", "002-05.webp", "002-06.webp", "002-07.webp", "002-08.webp", "002-09.webp", "002-10.webp", "002-11.webp", "002-12.webp", "002-13.webp", "002-14.webp", "002-15.webp", "002-16.webp", "002-17.webp", "002-18.webp", "002-19.webp", "002-20.webp", "002-21.webp", "002-22.webp", "002-23.webp"], "audio": "002-1.mp3", "dur": 4519.6, "marks": [[0.0, 1], [68.12, 2], [281.48, 3], [475.28, 4], [681.84, 5], [890.6, 6], [1103.48, 7], [1318.24, 8], [1532.28, 9], [1737.8, 10], [1949.0, 11], [2164.2, 12], [2365.48, 13], [2580.64, 14], [2798.28, 15], [3002.48, 16], [3207.76, 17], [3406.08, 18], [3611.28, 19], [3821.72, 20], [4023.36, 21], [4240.0, 22], [4444.32, 23]], "parts": [{"file": "002-1.mp3", "start": 0.0, "dur": 1506.53}, {"file": "002-2.mp3", "start": 1506.53, "dur": 1506.53}, {"file": "002-3.mp3", "start": 3013.07, "dur": 1506.53}]}, {"id": "003", "n": 3, "name": "ال عمران", "pages": 10, "pagesList": ["003-01.webp", "003-02.webp", "003-03.webp", "003-04.webp", "003-05.webp", "003-06.webp", "003-07.webp", "003-08.webp", "003-09.webp", "003-10.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "004", "n": 4, "name": "النساء", "pages": 12, "pagesList": ["004-01.webp", "004-02.webp", "004-03.webp", "004-04.webp", "004-05.webp", "004-06.webp", "004-07.webp", "004-08.webp", "004-09.webp", "004-10.webp", "004-11.webp", "004-12.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "005", "n": 5, "name": "المائـدة", "pages": 7, "pagesList": ["005-01.webp", "005-02.webp", "005-03.webp", "005-04.webp", "005-05.webp", "005-06.webp", "005-07.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "006", "n": 6, "name": "الأنعام", "pages": 5, "pagesList": ["006-01.webp", "006-02.webp", "006-03.webp", "006-04.webp", "006-05.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "007", "n": 7, "name": "الأعراف", "pages": 3, "pagesList": ["007-01.webp", "007-02.webp", "007-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "008", "n": 8, "name": "الأنفال", "pages": 5, "pagesList": ["008-01.webp", "008-02.webp", "008-03.webp", "008-04.webp", "008-05.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "009", "n": 9, "name": "التوبة", "pages": 7, "pagesList": ["009-01.webp", "009-02.webp", "009-03.webp", "009-04.webp", "009-05.webp", "009-06.webp", "009-07.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "010", "n": 10, "name": "يونس", "pages": 3, "pagesList": ["010-01.webp", "010-02.webp", "010-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "011", "n": 11, "name": "هود", "pages": 3, "pagesList": ["011-01.webp", "011-02.webp", "011-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "012", "n": 12, "name": "يوسف", "pages": 3, "pagesList": ["012-01.webp", "012-02.webp", "012-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "013", "n": 13, "name": "الرعد", "pages": 3, "pagesList": ["013-01.webp", "013-02.webp", "013-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "014", "n": 14, "name": "إبراهيم", "pages": 3, "pagesList": ["014-01.webp", "014-02.webp", "014-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "015", "n": 15, "name": "الحجر", "pages": 4, "pagesList": ["015-01.webp", "015-02.webp", "015-03.webp", "015-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "016", "n": 16, "name": "النحل", "pages": 5, "pagesList": ["016-01.webp", "016-02.webp", "016-03.webp", "016-04.webp", "016-05.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "017", "n": 17, "name": "الإسراء", "pages": 6, "pagesList": ["017-01.webp", "017-02.webp", "017-03.webp", "017-04.webp", "017-05.webp", "017-06.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "018", "n": 18, "name": "الكهف", "pages": 4, "pagesList": ["018-01.webp", "018-02.webp", "018-03.webp", "018-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "019", "n": 19, "name": "مريم", "pages": 3, "pagesList": ["019-01.webp", "019-02.webp", "019-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "020", "n": 20, "name": "طه", "pages": 3, "pagesList": ["020-01.webp", "020-02.webp", "020-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "021", "n": 21, "name": "الأنبياء", "pages": 3, "pagesList": ["021-01.webp", "021-02.webp", "021-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "022", "n": 22, "name": "الحج", "pages": 4, "pagesList": ["022-01.webp", "022-02.webp", "022-03.webp", "022-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "023", "n": 23, "name": "المؤمنون", "pages": 4, "pagesList": ["023-01.webp", "023-02.webp", "023-03.webp", "023-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "024", "n": 24, "name": "النور", "pages": 8, "pagesList": ["024-01.webp", "024-02.webp", "024-03.webp", "024-04.webp", "024-05.webp", "024-06.webp", "024-07.webp", "024-08.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "025", "n": 25, "name": "الفرقان", "pages": 4, "pagesList": ["025-01.webp", "025-02.webp", "025-03.webp", "025-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "026", "n": 26, "name": "الشعراء", "pages": 3, "pagesList": ["026-01.webp", "026-02.webp", "026-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "028", "n": 28, "name": "القصص", "pages": 4, "pagesList": ["028-01.webp", "028-02.webp", "028-03.webp", "028-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "029", "n": 29, "name": "العنكبوت", "pages": 4, "pagesList": ["029-01.webp", "029-02.webp", "029-03.webp", "029-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "030", "n": 30, "name": "الروم", "pages": 3, "pagesList": ["030-01.webp", "030-02.webp", "030-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "031", "n": 31, "name": "لقمان", "pages": 3, "pagesList": ["031-01.webp", "031-02.webp", "031-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "032", "n": 32, "name": "السجدة", "pages": 3, "pagesList": ["032-01.webp", "032-02.webp", "032-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "033", "n": 33, "name": "الأحزاب", "pages": 9, "pagesList": ["033-01.webp", "033-02.webp", "033-03.webp", "033-04.webp", "033-05.webp", "033-06.webp", "033-07.webp", "033-08.webp", "033-09.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "034", "n": 34, "name": "سبإ", "pages": 3, "pagesList": ["034-01.webp", "034-02.webp", "034-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "035", "n": 35, "name": "فاطر", "pages": 3, "pagesList": ["035-01.webp", "035-02.webp", "035-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "036", "n": 36, "name": "يس", "pages": 3, "pagesList": ["036-01.webp", "036-02.webp", "036-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "037", "n": 37, "name": "الصافات", "pages": 3, "pagesList": ["037-01.webp", "037-02.webp", "037-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "038", "n": 38, "name": "ص", "pages": 3, "pagesList": ["038-01.webp", "038-02.webp", "038-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "039", "n": 39, "name": "الزمر", "pages": 4, "pagesList": ["039-01.webp", "039-02.webp", "039-03.webp", "039-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "040", "n": 40, "name": "غافر", "pages": 3, "pagesList": ["040-01.webp", "040-02.webp", "040-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "041", "n": 41, "name": "فصلت", "pages": 3, "pagesList": ["041-01.webp", "041-02.webp", "041-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "042", "n": 42, "name": "الشورى", "pages": 3, "pagesList": ["042-01.webp", "042-02.webp", "042-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "043", "n": 43, "name": "الزخرف", "pages": 3, "pagesList": ["043-01.webp", "043-02.webp", "043-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "044", "n": 44, "name": "الدخان", "pages": 3, "pagesList": ["044-01.webp", "044-02.webp", "044-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "045", "n": 45, "name": "الجاثية", "pages": 3, "pagesList": ["045-01.webp", "045-02.webp", "045-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "046", "n": 46, "name": "الأحقاف", "pages": 4, "pagesList": ["046-01.webp", "046-02.webp", "046-03.webp", "046-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "047", "n": 47, "name": "محمد", "pages": 3, "pagesList": ["047-01.webp", "047-02.webp", "047-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "048", "n": 48, "name": "الفتح", "pages": 3, "pagesList": ["048-01.webp", "048-02.webp", "048-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "049", "n": 49, "name": "الحجرات", "pages": 6, "pagesList": ["049-01.webp", "049-02.webp", "049-03.webp", "049-04.webp", "049-05.webp", "049-06.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "050", "n": 50, "name": "ق", "pages": 3, "pagesList": ["050-01.webp", "050-02.webp", "050-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "051", "n": 51, "name": "الذاريات", "pages": 3, "pagesList": ["051-01.webp", "051-02.webp", "051-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "052", "n": 52, "name": "الطور", "pages": 3, "pagesList": ["052-01.webp", "052-02.webp", "052-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "053", "n": 53, "name": "النجم", "pages": 3, "pagesList": ["053-01.webp", "053-02.webp", "053-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "054", "n": 54, "name": "القمر", "pages": 3, "pagesList": ["054-01.webp", "054-02.webp", "054-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "055", "n": 55, "name": "الرحمن", "pages": 3, "pagesList": ["055-01.webp", "055-02.webp", "055-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "056", "n": 56, "name": "الواقعة", "pages": 3, "pagesList": ["056-01.webp", "056-02.webp", "056-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "057", "n": 57, "name": "الحديد", "pages": 4, "pagesList": ["057-01.webp", "057-02.webp", "057-03.webp", "057-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "058", "n": 58, "name": "المجادلة", "pages": 4, "pagesList": ["058-01.webp", "058-02.webp", "058-03.webp", "058-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "059", "n": 59, "name": "الحشر", "pages": 4, "pagesList": ["059-01.webp", "059-02.webp", "059-03.webp", "059-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "060", "n": 60, "name": "الممتحنة", "pages": 4, "pagesList": ["060-01.webp", "060-02.webp", "060-03.webp", "060-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "061", "n": 61, "name": "الصف", "pages": 3, "pagesList": ["061-01.webp", "061-02.webp", "061-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "062", "n": 62, "name": "الجمعة", "pages": 3, "pagesList": ["062-01.webp", "062-02.webp", "062-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "063", "n": 63, "name": "المنافقون", "pages": 3, "pagesList": ["063-01.webp", "063-02.webp", "063-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "064", "n": 64, "name": "التغابن", "pages": 3, "pagesList": ["064-01.webp", "064-02.webp", "064-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "065", "n": 65, "name": "الطلاق", "pages": 4, "pagesList": ["065-01.webp", "065-02.webp", "065-03.webp", "065-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "066", "n": 66, "name": "التحريم", "pages": 4, "pagesList": ["066-01.webp", "066-02.webp", "066-03.webp", "066-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "068", "n": 68, "name": "القلم", "pages": 3, "pagesList": ["068-01.webp", "068-02.webp", "068-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "069", "n": 69, "name": "الحاقة", "pages": 3, "pagesList": ["069-01.webp", "069-02.webp", "069-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "070", "n": 70, "name": "المعارج", "pages": 3, "pagesList": ["070-01.webp", "070-02.webp", "070-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "072", "n": 72, "name": "الجن", "pages": 4, "pagesList": ["072-01.webp", "072-02.webp", "072-03.webp", "072-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "073", "n": 73, "name": "المزمل", "pages": 3, "pagesList": ["073-01.webp", "073-02.webp", "073-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "074", "n": 74, "name": "المدثر", "pages": 4, "pagesList": ["074-01.webp", "074-02.webp", "074-03.webp", "074-04.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "075", "n": 75, "name": "القيامة", "pages": 3, "pagesList": ["075-01.webp", "075-02.webp", "075-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "076", "n": 76, "name": "الإنسان", "pages": 3, "pagesList": ["076-01.webp", "076-02.webp", "076-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "077", "n": 77, "name": "المرسلات", "pages": 3, "pagesList": ["077-01.webp", "077-02.webp", "077-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "078", "n": 78, "name": "النبإ", "pages": 3, "pagesList": ["078-01.webp", "078-02.webp", "078-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "079", "n": 79, "name": "النازعات", "pages": 3, "pagesList": ["079-01.webp", "079-02.webp", "079-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "080", "n": 80, "name": "عبس", "pages": 3, "pagesList": ["080-01.webp", "080-02.webp", "080-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "081", "n": 81, "name": "التكوير", "pages": 3, "pagesList": ["081-01.webp", "081-02.webp", "081-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "082", "n": 82, "name": "الانفطار", "pages": 3, "pagesList": ["082-01.webp", "082-02.webp", "082-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "083", "n": 83, "name": "المطففين", "pages": 3, "pagesList": ["083-01.webp", "083-02.webp", "083-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "086", "n": 86, "name": "الطارق", "pages": 3, "pagesList": ["086-01.webp", "086-02.webp", "086-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "087", "n": 87, "name": "الأعلى", "pages": 3, "pagesList": ["087-01.webp", "087-02.webp", "087-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "088", "n": 88, "name": "الغاشية", "pages": 3, "pagesList": ["088-01.webp", "088-02.webp", "088-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "089", "n": 89, "name": "الفجر", "pages": 3, "pagesList": ["089-01.webp", "089-02.webp", "089-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "092", "n": 92, "name": "الليل", "pages": 3, "pagesList": ["092-01.webp", "092-02.webp", "092-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "093", "n": 93, "name": "الضحى", "pages": 4, "pagesList": ["093-01.webp", "093-02.webp", "093-03.webp", "093-04.webp"], "audio": "093.mp3", "dur": 596.2, "marks": [[0.0, 1], [66.92, 2], [279.92, 3], [446.72, 4]], "parts": [{"file": "093.mp3", "start": 0.0, "dur": 596.2}]}, {"id": "094", "n": 94, "name": "الشرح", "pages": 3, "pagesList": ["094-01.webp", "094-02.webp", "094-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "095", "n": 95, "name": "التين", "pages": 3, "pagesList": ["095-01.webp", "095-02.webp", "095-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "096", "n": 96, "name": "العلق", "pages": 3, "pagesList": ["096-01.webp", "096-02.webp", "096-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "097", "n": 97, "name": "القدر", "pages": 3, "pagesList": ["097-01.webp", "097-02.webp", "097-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "099", "n": 99, "name": "الزلزلة", "pages": 3, "pagesList": ["099-01.webp", "099-02.webp", "099-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "100", "n": 100, "name": "العاديات", "pages": 3, "pagesList": ["100-01.webp", "100-02.webp", "100-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "102", "n": 102, "name": "التكاثر", "pages": 3, "pagesList": ["102-01.webp", "102-02.webp", "102-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "104", "n": 104, "name": "الهمزة", "pages": 3, "pagesList": ["104-01.webp", "104-02.webp", "104-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "106", "n": 106, "name": "قريش", "pages": 3, "pagesList": ["106-01.webp", "106-02.webp", "106-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "107", "n": 107, "name": "الماعون", "pages": 3, "pagesList": ["107-01.webp", "107-02.webp", "107-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "108", "n": 108, "name": "الكوثر", "pages": 3, "pagesList": ["108-01.webp", "108-02.webp", "108-03.webp"], "audio": "108.mp3", "dur": 282.72, "marks": [[0.0, 1], [38.56, 2], [204.68, 3]], "parts": [{"file": "108.mp3", "start": 0.0, "dur": 282.72}]}, {"id": "109", "n": 109, "name": "الكافرون", "pages": 3, "pagesList": ["109-01.webp", "109-02.webp", "109-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "110", "n": 110, "name": "النصر", "pages": 3, "pagesList": ["110-01.webp", "110-02.webp", "110-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "111", "n": 111, "name": "المسد", "pages": 3, "pagesList": ["111-01.webp", "111-02.webp", "111-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "112", "n": 112, "name": "الإخلاص", "pages": 3, "pagesList": ["112-01.webp", "112-02.webp", "112-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "113", "n": 113, "name": "الفلق", "pages": 3, "pagesList": ["113-01.webp", "113-02.webp", "113-03.webp"], "audio": null, "dur": 0, "marks": []}, {"id": "114", "n": 114, "name": "الناس", "pages": 3, "pagesList": ["114-01.webp", "114-02.webp", "114-03.webp"], "audio": null, "dur": 0, "marks": []}]};
 const au = document.getElementById('au');
-let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null;
+let IDX = null, BUF = {};
+async function loadIdx(){ if (!IDX) IDX = await (await fetch('idx.json')).json(); return IDX; }
+async function pageURL(name){
+  const idx = await loadIdx();
+  const e = idx[name]; if (!e) return null;
+  const [b, off, len] = e;
+  if (!BUF[b]) BUF[b] = await (await fetch('b' + b + '.bin')).arrayBuffer();
+  return URL.createObjectURL(new Blob([BUF[b].slice(off, off + len)], {type: 'image/webp'}));
+}
+let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [];
 
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')); };
 const key = id => 'asb2:' + id;
+const gTime = () => (PARTS[partIdx] ? PARTS[partIdx].start : 0) + (au.currentTime || 0);
+function seekGlobal(t){
+  if (!PARTS.length) return;
+  let k = 0;
+  for (let i = 0; i < PARTS.length; i++) if (t >= PARTS[i].start) k = i;
+  const p = PARTS[k];
+  const local = Math.max(0, Math.min(t - p.start, p.dur - 0.05));
+  if (k !== partIdx || au.src.indexOf(p.file) === -1) { partIdx = k; au.src = p.file; au.addEventListener('loadedmetadata', () => { au.currentTime = local; }, {once: true}); }
+  else au.currentTime = local;
+}
+function nextPart(){
+  if (partIdx < PARTS.length - 1) { partIdx++; au.src = PARTS[partIdx].file; au.play().catch(()=>{}); return true; }
+  return false;
+}
 
-function renderHome(){
+function renderHome(filter){
   const box = document.getElementById('list');
   box.innerHTML = '';
-  DATA.surahs.forEach(s => {
+  const f = (filter || '').trim();
+  DATA.surahs.filter(s => !f || s.name.indexOf(f) > -1 || String(s.n) === f).forEach(s => {
     const d = document.createElement('div');
     d.className = 'card';
+    const meta = s.audio
+      ? '<span class="badge">شرح صوتي ' + mmss(s.dur) + '</span>'
+      : '<span class="badge soon">الشرح لسه بيتسجل</span>';
     d.innerHTML = '<div class="n">' + ar(s.pages) + ' ص</div><div class="t"><b>' + s.name +
-      '</b><small>' + mmss(s.dur) + ' شرح · ' + ar(s.mawaadi) + ' مواضع</small></div><div class="go">›</div>';
+      '</b><small>' + meta + '<span>' + ar(s.pages) + ' صفحة ملخص</span></small></div><div class="go">›</div>';
     d.onclick = () => open(s);
     box.appendChild(d);
   });
+  const last = localStorage.getItem('asb2:last');
+  const cc = document.getElementById('cont');
+  if (last) {
+    const s = DATA.surahs.find(x => x.id === last);
+    const pos = s ? +(localStorage.getItem(key(s.id)) || 0) : 0;
+    if (s && s.audio && pos > 8) {
+      cc.classList.add('on');
+      cc.innerHTML = '<div class="pb">▶</div><div><b>كمّل استماعك — ' + s.name + '</b><small>واقف عند ' + mmss(pos) + '</small></div>';
+      cc.onclick = () => open(s);
+      return;
+    }
+  }
+  cc.classList.remove('on');
 }
 
-function open(s){
+async function open(s){
   cur = s; marks = s.marks || [];
   document.getElementById('home').style.display = 'none';
   document.getElementById('reader').classList.add('on');
   document.getElementById('rname').textContent = 'سورة ' + s.name;
   const box = document.getElementById('pages');
   box.innerHTML = '';
-  s.pagesList.forEach((src, i) => {
+  for (let i = 0; i < s.pagesList.length; i++) {
+    const src = await pageURL(s.pagesList[i]);
+    if (!src) continue;
     const wrap = document.createElement('div');
     wrap.className = 'pg'; wrap.dataset.i = i;
     wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div><img src="' + src + '" alt="صفحة ' + (i+1) + '">';
-    wrap.onclick = () => { const m = marks[i]; if (m) { au.currentTime = m[0] + 0.2; paint(); } };
+    let ty = 0, lastTap = 0;
+    wrap.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+    wrap.onclick = e => {
+      if (!s.audio) return;
+      const now = Date.now();
+      if (now - lastTap < 700) return;            // second tap of a double tap: ignore
+      lastTap = now;
+      if (e && e.changedTouches && Math.abs(e.changedTouches[0].clientY - ty) > 12) return;  // it was a scroll
+      const m = marks[i];
+      if (!m) return;
+      if (i === pageAt(gTime())) return;    // already explaining this page: don't restart
+      seekGlobal(m[0] + 0.05);                // seek only; never pause or reload the audio
+      paint();
+    };
     box.appendChild(wrap);
-  });
-  au.src = s.audio;
-  document.getElementById('ptitle').textContent = 'شرح سورة ' + s.name;
+  }
+  try { localStorage.setItem('asb2:last', s.id); } catch(e){}
+  const hasAudio = !!s.audio;
+  document.getElementById('player').style.display = hasAudio ? 'block' : 'none';
+  PARTS = s.parts || (s.audio ? [{file: s.audio, start: 0, dur: s.dur}] : []);
+  partIdx = 0;
+  if (hasAudio) {
+    au.src = PARTS[0].file;
+    document.getElementById('ptitle').textContent = 'شرح سورة ' + s.name;
+  } else {
+    au.removeAttribute('src'); au.load();
+  }
   const saved = +(localStorage.getItem(key(s.id)) || 0);
   document.getElementById('resume').classList.remove('on');
-  if (saved > 8 && saved < s.dur - 8) {
+  if (hasAudio && saved > 8 && saved < s.dur - 8) {
     document.getElementById('rtext').textContent = 'هتكمل من ' + mmss(saved) + '؟';
     document.getElementById('resume').classList.add('on');
     document.getElementById('rgo').onclick = () => {
-      au.currentTime = saved; document.getElementById('resume').classList.remove('on'); au.play().catch(()=>{});
+      seekGlobal(saved); document.getElementById('resume').classList.remove('on'); au.play().catch(()=>{});
       paint();
       const i = pageAt(saved); const el = document.querySelector('.pg[data-i="' + i + '"]');
       if (el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
     };
     document.getElementById('rx').onclick = () => { document.getElementById('resume').classList.remove('on'); };
   }
-  setMedia(s);
+  if (hasAudio) setMedia(s);
+  // warm the bundles this surah needs
+  try { const idx = await loadIdx(); const bs = new Set(s.pagesList.map(n => idx[n] && idx[n][0]).filter(b => b !== undefined)); for (const b of bs) if (!BUF[b]) BUF[b] = await (await fetch('b' + b + '.bin')).arrayBuffer(); } catch(e) {}
   paint();
   window.scrollTo(0, 0);
 }
@@ -177,10 +257,11 @@ function setMedia(s){
 function setPlayIcon(playing){ document.getElementById('play').textContent = playing ? '❚❚' : '▶'; }
 
 function paint(){
+  if (!cur || !cur.audio) { document.querySelectorAll('.pg').forEach(el => el.classList.remove('now')); return; }
   const d = au.duration || (cur ? cur.dur : 0) || 1;
-  document.getElementById('bar').style.width = Math.min(100, (au.currentTime / d) * 100) + '%';
-  document.getElementById('ptime').textContent = mmss(au.currentTime) + ' / ' + mmss(d);
-  const i = pageAt(au.currentTime);
+  document.getElementById('bar').style.width = Math.min(100, (gTime() / d) * 100) + '%';
+  document.getElementById('ptime').textContent = mmss(gTime()) + ' / ' + mmss(d);
+  const i = pageAt(gTime());
   document.getElementById('rpage').textContent = i >= 0 ? ('ص ' + ar(i+1)) : '';
   document.querySelectorAll('.pg').forEach((el, k) => el.classList.toggle('now', k === i));
   if (i >= 0 && autoScroll && Date.now() - lastUserScroll > 4000) {
@@ -188,26 +269,26 @@ function paint(){
     if (el) { const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 150) el.scrollIntoView({behavior:'smooth', block:'start'}); }
   }
   if ('mediaSession' in navigator && d > 1) {
-    try { navigator.mediaSession.setPositionState({duration: d, position: Math.min(au.currentTime, d), playbackRate: au.playbackRate}); } catch(e){}
+    try { navigator.mediaSession.setPositionState({duration: d, position: Math.min(gTime(), d), playbackRate: au.playbackRate}); } catch(e){}
   }
 }
 
 function pageAt(t){ let p = -1; for (let i = 0; i < marks.length; i++) { if (t + 0.15 >= marks[i][0]) p = i; } return p; }
 
-function save(){ if (cur) try { localStorage.setItem(key(cur.id), String(Math.floor(au.currentTime || 0))); } catch(e){} }
+function save(){ if (cur) try { localStorage.setItem(key(cur.id), String(Math.floor(gTime()))); } catch(e){} }
 
 au.addEventListener('timeupdate', paint);
 au.addEventListener('loadedmetadata', paint);
 au.addEventListener('play', () => { setPlayIcon(true); saveTimer = setInterval(save, 4000); });
 au.addEventListener('pause', () => { setPlayIcon(false); clearInterval(saveTimer); save(); });
-au.addEventListener('ended', () => { setPlayIcon(false); save(); });
+au.addEventListener('ended', () => { if (!nextPart()) { setPlayIcon(false); save(); } });
 window.addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 document.getElementById('play').onclick = () => { if (au.paused) au.play().catch(()=>{}); else au.pause(); };
-document.getElementById('b15').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 15); paint(); };
-document.getElementById('f15').onclick = () => { au.currentTime = Math.min(au.duration || 0, au.currentTime + 15); paint(); };
-document.getElementById('rng').oninput = e => { const d = au.duration || 0; if (d) { au.currentTime = (e.target.value / 1000) * d; paint(); } };
+document.getElementById('b15').onclick = () => { seekGlobal(Math.max(0, gTime() - 15)); paint(); };
+document.getElementById('f15').onclick = () => { seekGlobal(Math.min((cur && cur.dur) || 0, gTime() + 15)); paint(); };
+document.getElementById('rng').oninput = e => { const d = (cur && cur.dur) || au.duration || 0; if (d) { seekGlobal((e.target.value / 1000) * d); paint(); } };
 
 const speeds = [1, 1.25, 1.5, 0.85];
 let si = 0;
@@ -221,6 +302,7 @@ window.addEventListener('scroll', () => { lastUserScroll = Date.now(); }, {passi
 document.getElementById('pages').addEventListener('touchstart', () => { lastUserScroll = Date.now(); }, {passive: true});
 
 renderHome();
+document.getElementById('q').oninput = e => renderHome(e.target.value);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
