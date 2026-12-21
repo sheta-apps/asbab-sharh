@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أسباب النزول</string>
+    <string name="notif_title">شرح أسباب النزول</string>
+    <string name="notif_text">الشرح شغال — تقدر تقفل الشاشة</string>
+</resources>
