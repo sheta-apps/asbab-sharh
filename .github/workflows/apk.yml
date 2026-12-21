@@ -1,4 +1,4 @@
-# trigger: page mapping fix 2026-12-21i
+# trigger: include 003-2 2026-12-21j
 name: build-apk
 on:
   workflow_dispatch:
