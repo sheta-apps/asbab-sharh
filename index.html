@@ -127,7 +127,7 @@ async function pageURL(name){
 let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [], IO = null;
 
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')); };
+const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return '\u202A' + ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')) + '\u202C'; };
 const key = id => 'asb2:' + id;
 const gTime = () => (PARTS[partIdx] ? PARTS[partIdx].start : 0) + (au.currentTime || 0);
 function seekGlobal(t){
@@ -321,6 +321,7 @@ document.getElementById('pages').addEventListener('touchstart', () => { lastUser
 
 renderHome();
 document.getElementById('q').oninput = e => renderHome(e.target.value);
+try { const _p = new URLSearchParams(location.search); if (_p.get('open')) { const s0 = DATA.surahs.find(x => x.id === _p.get('open')); if (s0) setTimeout(() => open(s0), 60); } } catch(e) {}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
