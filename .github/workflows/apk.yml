@@ -1,8 +1,10 @@
+# trigger: full audio build 2026-12-21
 name: build-apk
 on:
   workflow_dispatch:
   push:
-    paths: ['build-apk.sh', 'MainActivity.java', 'KeepAliveService.java']
+    paths:
+      - '.github/workflows/apk.yml'
 permissions:
   contents: write
 jobs:
@@ -15,9 +17,130 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
-      - run: bash build-apk.sh
-      - uses: softprops/action-gh-release@v2
+      - name: SDK packages
+        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+      - name: Project sources
+        run: |
+          set -e
+          mkdir -p apk/app/src/main/java/com/sheta/asbab apk/app/src/main/res/values
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            mkdir -p "apk/app/src/main/res/mipmap-${d%%:*}"
+            convert -size "${d##*:}x${d##*:}" xc:'#12446f' -fill '#f59e0b' -draw "polygon $(( ${d##*:} / 2 )),$(( ${d##*:} / 6 )) $(( ${d##*:} * 5 / 6 )),$(( ${d##*:} / 2 )) $(( ${d##*:} / 2 )),$(( ${d##*:} * 5 / 6 )) $(( ${d##*:} / 6 )),$(( ${d##*:} / 2 ))" "apk/app/src/main/res/mipmap-${d%%:*}/ic_launcher.png"
+          done
+          cat > apk/app/src/main/AndroidManifest.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.sheta.asbab">
+              <uses-permission android:name="android.permission.WAKE_LOCK"/>
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+              <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="true" android:supportsRtl="true">
+                  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout" android:launchMode="singleTask">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+                  <service android:name=".KeepAliveService" android:exported="false"/>
+              </application>
+          </manifest>
+          XML
+          cat > apk/app/src/main/res/values/strings.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">أسباب النزول</string>
+              <string name="notif_title">شرح أسباب النزول</string>
+              <string name="notif_text">الشرح شغال — تقدر تقفل الشاشة</string>
+          </resources>
+          XML
+          cat > apk/app/src/main/java/com/sheta/asbab/MainActivity.java <<'JAVA'
+          package com.sheta.asbab;
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          public class MainActivity extends Activity {
+              private WebView web;
+              @Override protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  web = new WebView(this);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setDatabaseEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setAllowFileAccessFromFileURLs(true);
+                  s.setAllowUniversalAccessFromFileURLs(true);
+                  s.setLoadWithOverviewMode(true);
+                  s.setUseWideViewPort(true);
+                  web.setWebViewClient(new WebViewClient());
+                  web.setBackgroundColor(0xFFF2F6FB);
+                  setContentView(web);
+                  web.loadUrl("file:///android_asset/www/index.html");
+                  startService(new Intent(this, KeepAliveService.class));
+                  if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+              }
+              @Override public void onBackPressed() {
+                  if (web != null && web.canGoBack()) { web.goBack(); return; }
+                  super.onBackPressed();
+              }
+          }
+          JAVA
+          cat > apk/app/src/main/java/com/sheta/asbab/KeepAliveService.java <<'JAVA'
+          package com.sheta.asbab;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.app.Service;
+          import android.content.Intent;
+          import android.os.Build;
+          import android.os.IBinder;
+          public class KeepAliveService extends Service {
+              private static final String CH = "asbab_play";
+              @Override public int onStartCommand(Intent intent, int flags, int startId) {
+                  NotificationManager nm = getSystemService(NotificationManager.class);
+                  if (Build.VERSION.SDK_INT >= 26) {
+                      NotificationChannel c = new NotificationChannel(CH, "تشغيل الشرح", NotificationManager.IMPORTANCE_LOW);
+                      c.setShowBadge(false);
+                      nm.createNotificationChannel(c);
+                  }
+                  PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+                  Notification.Builder b = (Build.VERSION.SDK_INT >= 26) ? new Notification.Builder(this, CH) : new Notification.Builder(this);
+                  Notification n = b.setContentTitle(getString(R.string.notif_title)).setContentText(getString(R.string.notif_text)).setSmallIcon(android.R.drawable.ic_media_play).setContentIntent(pi).setOngoing(true).build();
+                  startForeground(7, n);
+                  return START_STICKY;
+              }
+              @Override public IBinder onBind(Intent i) { return null; }
+          }
+          JAVA
+      - name: Assemble web assets
+        run: |
+          mkdir -p apk/app/src/main/assets/www
+          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' ./ apk/app/src/main/assets/www/
+      - name: Build and sign
+        run: |
+          set -e
+          BT="$ANDROID_HOME/build-tools/33.0.2"
+          PLAT="$ANDROID_HOME/platforms/android-33/android.jar"
+          cd apk
+          rm -rf build && mkdir -p build/compiled build/classes build/gen
+          "$BT/aapt2" compile --dir app/src/main/res -o build/compiled/res.zip
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 1 --version-name 1.0
+          javac -source 8 -target 8 -classpath "$PLAT" -d build/classes $(find build/gen app/src/main/java -name '*.java')
+          "$BT/d8" --lib "$PLAT" --min-api 23 --output build $(find build/classes -name '*.class')
+          (cd build && zip -q -j base.apk classes.dex)
+          "$BT/zipalign" -f 4 build/base.apk build/aligned.apk
+          keytool -genkeypair -keystore build/ks.jks -alias asbab -storepass asbab123 -keypass asbab123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Asbab Al-Nazul, O=Sheta, C=EG"
+          "$BT/apksigner" sign --ks build/ks.jks --ks-pass pass:asbab123 --key-pass pass:asbab123 --out build/asbab.apk build/aligned.apk
+          "$BT/apksigner" verify build/asbab.apk
+          ls -lh build/asbab.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
           name: أسباب النزول — نسخة أندرويد
