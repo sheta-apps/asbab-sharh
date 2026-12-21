@@ -37,6 +37,8 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
 .pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
 .pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(18,68,111,.92);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
+.pg .pp{position:absolute;inset-inline-end:8px;top:8px;background:rgba(255,255,255,.94);color:#12446f;border:1px solid rgba(18,68,111,.25);font-size:12px;border-radius:8px;padding:3px 9px;font-family:inherit;cursor:pointer}
+.pg.now .pp{background:var(--gold);color:#fff;border-color:transparent}
 .pg.now .lbl{background:var(--gold)}
 .player{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.985);border-top:1px solid var(--line);padding:0 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
 .seek{height:4px;background:var(--line);margin:0 -12px 0;position:relative;cursor:pointer}
@@ -113,7 +115,9 @@ const DATA = {"surahs": [{"id": "002", "n": 2, "name": "البقرة", "pages": 
 const au = document.getElementById('au');
 let IDX = null, BUF = {};
 async function loadIdx(){ if (!IDX) IDX = await (await fetch('idx.json')).json(); return IDX; }
+const DIRECT = location.protocol === 'file:';
 async function pageURL(name){
+  if (DIRECT) return 'img/' + name;
   const idx = await loadIdx();
   const e = idx[name]; if (!e) return null;
   const [b, off, len] = e;
@@ -189,7 +193,14 @@ async function open(s){
   for (let i = 0; i < s.pagesList.length; i++) {
     const wrap = document.createElement('div');
     wrap.className = 'pg'; wrap.dataset.i = i;
-    wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div><img data-name="' + s.pagesList[i] + '" alt="صفحة ' + (i+1) + '">';
+    let chip = '';
+    if (s.audio && marks[i]) {
+      const st = marks[i][0], en2 = (marks[i+1] ? marks[i+1][0] : (s.dur || 0));
+      chip = '<button class="pp" data-i="' + i + '">▶ ' + mmss(Math.max(0, en2 - st)) + '</button>';
+    }
+    wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div>' + chip + '<img data-name="' + s.pagesList[i] + '" alt="صفحة ' + (i+1) + '">';
+    const ppb = wrap.querySelector('.pp');
+    if (ppb) ppb.onclick = ev => { ev.stopPropagation(); if (!s.audio || !marks[i]) return; seekGlobal(marks[i][0] + 0.05); au.play().catch(()=>{}); paint(); };
     IO.observe(wrap);
     let ty = 0, lastTap = 0;
     wrap.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
