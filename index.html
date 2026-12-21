@@ -232,8 +232,7 @@ async function open(s){
     document.getElementById('rx').onclick = () => { document.getElementById('resume').classList.remove('on'); };
   }
   if (hasAudio) setMedia(s);
-  // warm the bundles this surah needs
-  try { const idx = await loadIdx(); const bs = new Set(s.pagesList.map(n => idx[n] && idx[n][0]).filter(b => b !== undefined)); for (const b of bs) if (!BUF[b]) BUF[b] = await (await fetch('b' + b + '.bin')).arrayBuffer(); } catch(e) {}
+
   paint();
   window.scrollTo(0, 0);
 }
