@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5c43">
+<title>أسباب النزول — الشرح المفصّل</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--green:#0f5c43;--green2:#17805d;--green3:#e8f3ee;--cream:#f6f4ec;--card:#fff;--ink:#1d2b25;--mut:#6d7d75;--line:#dfe6e1;--gold:#b8873b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:18px;line-height:1.65}
+button{font-family:inherit}
+header.top{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
+header.top h1{margin:0;font-size:23px;font-weight:700}
+header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
+.wrap{max-width:780px;margin:0 auto;padding:14px}
+.off{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;color:var(--green);background:var(--green3);border:1px solid #cfe4d9;border-radius:12px;padding:7px 10px;margin-bottom:12px}
+.off b{font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;align-items:center;gap:12px;margin-bottom:11px;box-shadow:0 10px 22px -20px rgba(15,92,67,.7);cursor:pointer}
+.card .n{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:15px;font-weight:700}
+.card .t{flex:1;min-width:0}
+.card .t b{display:block;font-size:21px;font-weight:700}
+.card .t small{color:var(--mut);font-size:13px}
+.card .go{color:var(--green);font-size:20px}
+#reader{display:none}#reader.on{display:block}
+.rbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--green);color:#fff;position:sticky;top:0;z-index:30}
+.rbar button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:15px}
+.rbar .nm{flex:1;text-align:center;font-size:18px;font-weight:700}
+.rbar .pc{font-size:14px;opacity:.85;min-width:44px;text-align:left}
+.pages{padding:12px 8px 210px}
+.pg{position:relative;margin:0 auto 12px;max-width:760px}
+.pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
+.pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
+.pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(15,92,67,.9);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
+.pg.now .lbl{background:var(--gold)}
+.player{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.985);border-top:1px solid var(--line);padding:0 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
+.seek{height:4px;background:var(--line);margin:0 -12px 0;position:relative;cursor:pointer}
+.seek .bar{height:100%;width:0;background:var(--gold)}
+.seek input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding-top:8px}
+.big{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:20px;display:grid;place-items:center}
+.mini{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);font-size:15px;display:grid;place-items:center}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:15px;color:var(--green);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:12.5px;color:var(--mut)}
+.spd{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:9px;padding:5px 9px;font-size:13px;font-weight:700}
+.resume{position:fixed;inset-inline:12px;bottom:120px;z-index:45;background:var(--green);color:#fff;border-radius:14px;padding:10px 13px;font-size:14px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
+.resume.on{display:flex}
+.resume button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:9px;padding:6px 10px;font-size:13px}
+.resume .x{margin-inline-start:auto;background:transparent;font-size:18px;padding:0 4px}
+.note{color:var(--mut);font-size:13px;text-align:center;padding:2px 10px 18px}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header class="top">
+    <h1>أسباب النزول — شرح مفصّل</h1>
+    <p>شرح صوتي بالعامية لكل صفحة من الملخص</p>
+  </header>
+  <div class="wrap">
+    <div class="off" id="offbar"><b>محفوظ جوّه التطبيق</b> — يشتغل من غير نت خالص</div>
+    <div id="list"></div>
+    <div class="note">العينة دي سورتين بس: الضحى والكوثر. لو الأسلوب عاجبك، هكمّل باقي السور بنفس الطريقة.</div>
+  </div>
+</div>
+
+<div id="reader">
+  <div class="rbar">
+    <button id="back">رجوع</button>
+    <div class="nm" id="rname">—</div>
+    <div class="pc" id="rpage"></div>
+  </div>
+  <div class="pages" id="pages"></div>
+  <div class="resume" id="resume">
+    <span id="rtext"></span>
+    <button id="rgo">كمّل</button>
+    <button class="x" id="rx">✕</button>
+  </div>
+  <div class="player" id="player">
+    <div class="seek" id="seek"><div class="bar" id="bar"></div><input type="range" id="rng" min="0" max="1000" value="0" step="1"></div>
+    <div class="row">
+      <button class="big" id="play">▶</button>
+      <button class="mini" id="b15">−١٥</button>
+      <button class="mini" id="f15">+١٥</button>
+      <div class="who"><b id="ptitle">—</b><span id="ptime">٠:٠٠ / ٠:٠٠</span></div>
+      <button class="spd" id="spd">١×</button>
+    </div>
+  </div>
+</div>
+
+<audio id="au" preload="auto" playsinline></audio>
+
+<script>
+const DATA = {"surahs": [{"id": "093", "name": "الضحى", "pages": 4, "mawaadi": 7, "pagesList": ["093-01.webp", "093-02.webp", "093-03.webp", "093-04.webp"], "audio": "093.mp3", "dur": 596.2, "marks": [[0.0, 1], [66.92, 2], [279.92, 3], [446.72, 4]]}, {"id": "108", "name": "الكوثر", "pages": 3, "mawaadi": 3, "pagesList": ["108-01.webp", "108-02.webp", "108-03.webp"], "audio": "108.mp3", "dur": 282.72, "marks": [[0.0, 1], [38.56, 2], [204.68, 3]]}]};
+const au = document.getElementById('au');
+let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null;
+
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')); };
+const key = id => 'asb2:' + id;
+
+function renderHome(){
+  const box = document.getElementById('list');
+  box.innerHTML = '';
+  DATA.surahs.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = '<div class="n">' + ar(s.pages) + ' ص</div><div class="t"><b>' + s.name +
+      '</b><small>' + mmss(s.dur) + ' شرح · ' + ar(s.mawaadi) + ' مواضع</small></div><div class="go">›</div>';
+    d.onclick = () => open(s);
+    box.appendChild(d);
+  });
+}
+
+function open(s){
+  cur = s; marks = s.marks || [];
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('reader').classList.add('on');
+  document.getElementById('rname').textContent = 'سورة ' + s.name;
+  const box = document.getElementById('pages');
+  box.innerHTML = '';
+  s.pagesList.forEach((src, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'pg'; wrap.dataset.i = i;
+    wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div><img src="' + src + '" alt="صفحة ' + (i+1) + '">';
+    wrap.onclick = () => { const m = marks[i]; if (m) { au.currentTime = m[0] + 0.2; paint(); } };
+    box.appendChild(wrap);
+  });
+  au.src = s.audio;
+  document.getElementById('ptitle').textContent = 'شرح سورة ' + s.name;
+  const saved = +(localStorage.getItem(key(s.id)) || 0);
+  document.getElementById('resume').classList.remove('on');
+  if (saved > 8 && saved < s.dur - 8) {
+    document.getElementById('rtext').textContent = 'هتكمل من ' + mmss(saved) + '؟';
+    document.getElementById('resume').classList.add('on');
+    document.getElementById('rgo').onclick = () => { au.currentTime = saved; document.getElementById('resume').classList.remove('on'); au.play().catch(()=>{}); paint(); };
+    document.getElementById('rx').onclick = () => { document.getElementById('resume').classList.remove('on'); };
+  }
+  setMedia(s);
+  paint();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('back').onclick = () => {
+  save(); au.pause(); setPlayIcon(false);
+  document.getElementById('reader').classList.remove('on');
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('resume').classList.remove('on');
+  window.scrollTo(0, 0);
+};
+
+function setMedia(s){
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: 'شرح أسباب النزول — سورة ' + s.name,
+    artist: 'من ملخص لباب النقول — السيوطي',
+    album: 'أسباب النزول — شرح مفصّل',
+    artwork: [{src:'icon-512.png', sizes:'512x512', type:'image/png'}]
+  });
+  const set = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(e){} };
+  set('play', () => au.play().catch(()=>{}));
+  set('pause', () => au.pause());
+  set('seekbackward', d => { au.currentTime = Math.max(0, au.currentTime - (d.seekOffset || 15)); });
+  set('seekforward', d => { au.currentTime = Math.min(au.duration || 0, au.currentTime + (d.seekOffset || 15)); });
+  set('seekto', d => { if (d.seekTime != null) au.currentTime = d.seekTime; });
+}
+
+function setPlayIcon(playing){ document.getElementById('play').textContent = playing ? '❚❚' : '▶'; }
+
+function paint(){
+  const d = au.duration || (cur ? cur.dur : 0) || 1;
+  document.getElementById('bar').style.width = Math.min(100, (au.currentTime / d) * 100) + '%';
+  document.getElementById('ptime').textContent = mmss(au.currentTime) + ' / ' + mmss(d);
+  const i = pageAt(au.currentTime);
+  document.getElementById('rpage').textContent = i >= 0 ? ('ص ' + ar(i+1)) : '';
+  document.querySelectorAll('.pg').forEach((el, k) => el.classList.toggle('now', k === i));
+  if (i >= 0 && autoScroll && Date.now() - lastUserScroll > 4000) {
+    const el = document.querySelector('.pg[data-i="' + i + '"]');
+    if (el) { const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 150) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  if ('mediaSession' in navigator && d > 1) {
+    try { navigator.mediaSession.setPositionState({duration: d, position: Math.min(au.currentTime, d), playbackRate: au.playbackRate}); } catch(e){}
+  }
+}
+
+function pageAt(t){ let p = -1; for (let i = 0; i < marks.length; i++) { if (t + 0.15 >= marks[i][0]) p = i; } return p; }
+
+function save(){ if (cur) try { localStorage.setItem(key(cur.id), String(Math.floor(au.currentTime || 0))); } catch(e){} }
+
+au.addEventListener('timeupdate', paint);
+au.addEventListener('loadedmetadata', paint);
+au.addEventListener('play', () => { setPlayIcon(true); saveTimer = setInterval(save, 4000); });
+au.addEventListener('pause', () => { setPlayIcon(false); clearInterval(saveTimer); save(); });
+au.addEventListener('ended', () => { setPlayIcon(false); save(); });
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+document.getElementById('play').onclick = () => { if (au.paused) au.play().catch(()=>{}); else au.pause(); };
+document.getElementById('b15').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 15); paint(); };
+document.getElementById('f15').onclick = () => { au.currentTime = Math.min(au.duration || 0, au.currentTime + 15); paint(); };
+document.getElementById('rng').oninput = e => { const d = au.duration || 0; if (d) { au.currentTime = (e.target.value / 1000) * d; paint(); } };
+
+const speeds = [1, 1.25, 1.5, 0.85];
+let si = 0;
+document.getElementById('spd').onclick = () => {
+  si = (si + 1) % speeds.length;
+  au.playbackRate = speeds[si];
+  document.getElementById('spd').textContent = ar(String(speeds[si]).replace('.', '٫')) + '×';
+};
+
+window.addEventListener('scroll', () => { lastUserScroll = Date.now(); }, {passive: true});
+document.getElementById('pages').addEventListener('touchstart', () => { lastUserScroll = Date.now(); }, {passive: true});
+
+renderHome();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
