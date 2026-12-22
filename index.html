@@ -37,6 +37,12 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
 .pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
 .pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(18,68,111,.92);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
+#dlbar .dlin{background:#fff;border:1px solid #d8e6f5;border-radius:14px;padding:10px 12px;margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#dlbar .dltxt{font-size:13px;color:#12446f;flex:1;min-width:180px}
+#dlbar button{background:#1e7fd8;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;cursor:pointer}
+#dlbar .dlprog{flex-basis:100%;height:6px;background:#e8f0fa;border-radius:6px;overflow:hidden}
+#dlbar .dlprog i{display:block;height:100%;background:#f59e0b;width:0;transition:width .3s}
+#dlbar .dlok{background:#eaf7ee;border:1px solid #c7e6d2;color:#1b6b3a;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13px}
 .pg .pp{position:absolute;inset-inline-end:8px;top:8px;background:rgba(255,255,255,.94);color:#12446f;border:1px solid rgba(18,68,111,.25);font-size:12px;border-radius:8px;padding:3px 9px;font-family:inherit;cursor:pointer}
 .pg.now .pp{background:var(--gold);color:#fff;border-color:transparent}
 .pg.now .lbl{background:var(--gold)}
@@ -78,6 +84,7 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
   <div class="wrap">
     <div class="off" id="offbar"><b>محفوظ جوّه التطبيق</b> — يشتغل من غير نت خالص</div>
     <input id="q" placeholder="دوّر على سورة" autocomplete="off">
+    <div id="dlbar"></div>
     <div id="cont"></div>
     <div id="list"></div>
   </div>
@@ -115,13 +122,28 @@ const au = document.getElementById('au');
 let IDX = null, BUF = {};
 async function loadIdx(){ if (!IDX) IDX = await (await fetch('idx.json')).json(); return IDX; }
 const DIRECT = location.protocol === 'file:';
+const DB_NAME = 'asbab-offline', STORE = 'f';
+function idb(){ return new Promise((res, rej) => { const r = indexedDB.open(DB_NAME, 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbGet(k){ try { const db = await idb(); return await new Promise((res, rej) => { const t = db.transaction(STORE, 'readonly').objectStore(STORE).get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch(e) { return null; } }
+async function idbPut(k, v){ const db = await idb(); return new Promise((res, rej) => { const t = db.transaction(STORE, 'readwrite').objectStore(STORE).put(v, k); t.onsuccess = () => res(); t.onerror = () => rej(t.error); }); }
+async function idbKeys(){ try { const db = await idb(); return await new Promise((res, rej) => { const t = db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys(); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch(e) { return []; } }
+const IMG_URL = {}, AUD_URL = {};
 async function pageURL(name){
+  if (IMG_URL[name]) return IMG_URL[name];
+  const b = await idbGet('p:' + name);
+  if (b) { IMG_URL[name] = URL.createObjectURL(b); return IMG_URL[name]; }
   if (DIRECT) return 'img/' + name;
   const idx = await loadIdx();
   const e = idx[name]; if (!e) return null;
-  const [b, off, len] = e;
-  if (!BUF[b]) BUF[b] = await (await fetch('b' + b + '.bin')).arrayBuffer();
-  return URL.createObjectURL(new Blob([BUF[b].slice(off, off + len)], {type: 'image/webp'}));
+  const [bi, off, len] = e;
+  if (!BUF[bi]) BUF[bi] = await (await fetch('b' + bi + '.bin')).arrayBuffer();
+  return URL.createObjectURL(new Blob([BUF[bi].slice(off, off + len)], {type: 'image/webp'}));
+}
+async function audioURL(file){
+  if (AUD_URL[file]) return AUD_URL[file];
+  const b = await idbGet('a:' + file);
+  if (b) { AUD_URL[file] = URL.createObjectURL(b); return AUD_URL[file]; }
+  return file;
 }
 let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [], IO = null;
 
@@ -129,17 +151,30 @@ const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return '\u202A' + ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')) + '\u202C'; };
 const key = id => 'asb2:' + id;
 const gTime = () => (PARTS[partIdx] ? PARTS[partIdx].start : 0) + (au.currentTime || 0);
-function seekGlobal(t){
+let curFile = null;
+async function setPart(k, local, play){
+  const p = PARTS[k]; if (!p) return;
+  const url = await audioURL(p.file);
+  partIdx = k; curFile = p.file;
+  if (au.getAttribute('src') !== url) {
+    au.src = url;
+    au.addEventListener('loadedmetadata', () => { au.currentTime = local; if (play) au.play().catch(()=>{}); }, {once: true});
+  } else {
+    au.currentTime = local;
+    if (play) au.play().catch(()=>{});
+  }
+}
+function seekGlobal(t, play){
   if (!PARTS.length) return;
   let k = 0;
   for (let i = 0; i < PARTS.length; i++) if (t >= PARTS[i].start) k = i;
   const p = PARTS[k];
   const local = Math.max(0, Math.min(t - p.start, p.dur - 0.05));
-  if (k !== partIdx || au.src.indexOf(p.file) === -1) { partIdx = k; au.src = p.file; au.addEventListener('loadedmetadata', () => { au.currentTime = local; }, {once: true}); }
-  else au.currentTime = local;
+  if (k !== partIdx || curFile !== p.file) setPart(k, local, !!play);
+  else { au.currentTime = local; if (play) au.play().catch(()=>{}); }
 }
 function nextPart(){
-  if (partIdx < PARTS.length - 1) { partIdx++; au.src = PARTS[partIdx].file; au.play().catch(()=>{}); return true; }
+  if (partIdx < PARTS.length - 1) { setPart(partIdx + 1, 0, true); return true; }
   return false;
 }
 
@@ -224,7 +259,7 @@ async function open(s){
   PARTS = s.parts || (s.audio ? [{file: s.audio, start: 0, dur: s.dur}] : []);
   partIdx = 0;
   if (hasAudio) {
-    au.src = PARTS[0].file;
+    partIdx = 0; curFile = PARTS[0].file; audioURL(PARTS[0].file).then(u => { au.src = u; });
     document.getElementById('ptitle').textContent = 'شرح سورة ' + s.name;
   } else {
     au.removeAttribute('src'); au.load();
@@ -319,8 +354,76 @@ document.getElementById('spd').onclick = () => {
 window.addEventListener('scroll', () => { lastUserScroll = Date.now(); }, {passive: true});
 document.getElementById('pages').addEventListener('touchstart', () => { lastUserScroll = Date.now(); }, {passive: true});
 
+const DL = { total: 0, done: 0, running: false, files: null };
+function dlFiles(){
+  if (DL.files) return DL.files;
+  const seen = new Set(), out = [];
+  for (const s of DATA.surahs) {
+    for (const n of s.pagesList) { const k = 'p:' + n; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'p', name: n}); } }
+    for (const p of (s.parts || [])) { const k = 'a:' + p.file; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'a', name: p.file}); } }
+  }
+  DL.files = out; return out;
+}
+async function fetchPageBlob(name){
+  if (DIRECT) { const r = await fetch('img/' + name); return r.ok ? r.blob() : null; }
+  const idx = await loadIdx(); const e = idx[name]; if (!e) return null;
+  const [bi, off, len] = e;
+  if (!BUF[bi]) BUF[bi] = await (await fetch('b' + bi + '.bin')).arrayBuffer();
+  return new Blob([BUF[bi].slice(off, off + len)], {type: 'image/webp'});
+}
+function paintDL(){
+  const el = document.getElementById('dlbar'); if (!el) return;
+  if (!DL.total) { el.innerHTML = ''; return; }
+  if (DL.done >= DL.total) { el.innerHTML = '<div class="dlok">✓ كل الشرح محفوظ على الجهاز — يشتغل من غير نت خالص</div>'; return; }
+  const pct = Math.round(DL.done / DL.total * 100);
+  el.innerHTML = '<div class="dlin"><div class="dltxt">تحميل الشرح كامل أوفلاين: ' + ar(DL.done) + ' من ' + ar(DL.total) + ' ملف (' + ar(pct) + '٪)</div>' +
+    (DL.running ? '<div class="dltxt" style="flex:0">جاري التحميل…</div>' : '<button id="dlgo">تحميل الكل</button>') +
+    '<div class="dlprog"><i style="width:' + pct + '%"></i></div></div>';
+  const b = document.getElementById('dlgo'); if (b) b.onclick = startDownload;
+}
+async function startDownload(){
+  if (DL.running) return;
+  DL.running = true; paintDL();
+  try {
+    const files = dlFiles();
+    const have = new Set(await idbKeys());
+    DL.total = files.length;
+    DL.done = files.filter(f => have.has(f.k)).length;
+    const todo = files.filter(f => !have.has(f.k));
+    todo.sort((a, b) => (a.kind === 'a' ? 0 : 1) - (b.kind === 'a' ? 0 : 1));
+    paintDL();
+    let i = 0;
+    const worker = async () => {
+      while (i < todo.length) {
+        const f = todo[i++];
+        try {
+          let blob = null;
+          if (f.kind === 'a') { const r = await fetch(f.name); if (r.ok) blob = await r.blob(); }
+          else blob = await fetchPageBlob(f.name);
+          if (blob && blob.size) { await idbPut(f.k, blob); DL.done++; }
+        } catch (e) {}
+        if (DL.done % 5 === 0) paintDL();
+      }
+    };
+    await Promise.all([worker(), worker()]);
+  } catch (e) {}
+  DL.running = false;
+  try { localStorage.setItem('asb2:dl', DL.done >= DL.total ? 'done' : 'partial'); } catch(e) {}
+  paintDL();
+}
+async function dlInit(){
+  const files = dlFiles();
+  DL.total = files.length;
+  const have = new Set(await idbKeys());
+  DL.done = files.filter(f => have.has(f.k)).length;
+  paintDL();
+  let flag = ''; try { flag = localStorage.getItem('asb2:dl') || ''; } catch(e) {}
+  if (DL.done < DL.total && (flag || location.search.indexOf('dl=1') > -1) && navigator.onLine) startDownload();
+}
+
 renderHome();
 document.getElementById('q').oninput = e => renderHome(e.target.value);
+dlInit();
 try { const _p = new URLSearchParams(location.search); if (_p.get('open')) { const s0 = DATA.surahs.find(x => x.id === _p.get('open')); if (s0) setTimeout(() => open(s0), 60); } } catch(e) {}
 
 if ('serviceWorker' in navigator) {
