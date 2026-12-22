@@ -1,4 +1,4 @@
-# trigger: stream audio 2026-12-22d
+# trigger: opus web + exclude web 2026-12-22e
 name: build-apk
 on:
   workflow_dispatch:
@@ -132,7 +132,7 @@ jobs:
         run: |
           set -e
           mkdir -p apk/app/src/main/assets/www
-          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' --exclude 'ci' --exclude '*.java' --exclude '*.sh' --exclude '*.py' --exclude '*.jks' --exclude 'apk-trigger.yml' --exclude 'STATE.md' --exclude '*.webp' --exclude 'README.md' ./ apk/app/src/main/assets/www/
+          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' --exclude 'ci' --exclude '*.java' --exclude '*.sh' --exclude '*.py' --exclude '*.jks' --exclude 'apk-trigger.yml' --exclude 'STATE.md' --exclude '*.webp' --exclude 'README.md' --exclude 'web' ./ apk/app/src/main/assets/www/
           du -sh apk/app/src/main/assets/www
           ls apk/app/src/main/assets/www | wc -l
       - name: Expand page images
