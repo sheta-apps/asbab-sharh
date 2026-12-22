@@ -1,5 +1,5 @@
 const CACHE = 'asbab-v3-20261222120635';
-const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
+const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "fonts/Cairo-arabic.woff2", "fonts/Cairo-latin.woff2", "fonts/NotoKufiArabic-arabic.woff2", "fonts/NotoKufiArabic-latin.woff2"];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
