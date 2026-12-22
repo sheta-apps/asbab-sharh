@@ -368,7 +368,7 @@ function dlFiles(){
   const seen = new Set(), out = [];
   for (const s of DATA.surahs) {
     for (const n of s.pagesList) { const k = 'p:' + n; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'p', name: n}); } }
-    /* audio is streamed on demand; only pages are pre-cached */
+    for (const p of (s.parts || [])) { const k = 'a:' + p.file; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'a', name: p.file}); } }
   }
   DL.files = out; return out;
 }
@@ -391,20 +391,20 @@ async function startDownload(){
     const todo = files.filter(f => !have.has(f.k));
     todo.sort((a, b) => (a.kind === 'a' ? 0 : 1) - (b.kind === 'a' ? 0 : 1));
     paintDL();
+    const pages = todo.filter(f => f.kind === 'p'), audio = todo.filter(f => f.kind === 'a');
     let i = 0;
     const worker = async () => {
-      while (i < todo.length) {
-        const f = todo[i++];
-        try {
-          let blob = null;
-          if (f.kind === 'a') { const r = await fetch(f.name); if (r.ok) blob = await r.blob(); }
-          else blob = await fetchPageBlob(f.name);
-          if (blob && blob.size) { await idbPut(f.k, blob); DL.done++; }
-        } catch (e) {}
-        if (DL.done % 5 === 0) paintDL();
+      while (i < pages.length) {
+        const f = pages[i++];
+        try { const blob = await fetchPageBlob(f.name); if (blob && blob.size) { await idbPut(f.k, blob); DL.done++; } } catch (e) {}
       }
     };
     await Promise.all([worker(), worker()]);
+    let j = 0;
+    while (j < audio.length) {
+      const f = audio[j++];
+      try { const r = await fetch(f.name); if (r.ok) { await r.blob(); DL.done++; } } catch (e) {}
+    }
   } catch (e) {}
   DL.running = false;
   try { localStorage.setItem('asb2:dl', DL.done >= DL.total ? 'done' : 'partial'); } catch(e) {}
