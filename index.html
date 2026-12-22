@@ -366,7 +366,7 @@ function dlFiles(){
   const seen = new Set(), out = [];
   for (const s of DATA.surahs) {
     for (const n of s.pagesList) { const k = 'p:' + n; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'p', name: n}); } }
-    for (const p of (s.parts || [])) { const k = 'a:' + p.file; if (!seen.has(k)) { seen.add(k); out.push({k, kind: 'a', name: p.file}); } }
+    /* audio is streamed on demand; only pages are pre-cached */
   }
   DL.files = out; return out;
 }
