@@ -123,8 +123,20 @@ let IDX = null, BUF = {};
 async function loadIdx(){ if (!IDX) IDX = await (await fetch('idx.json')).json(); return IDX; }
 const DIRECT = location.protocol === 'file:';
 const DB_NAME = 'asbab-offline', STORE = 'f';
-function idb(){ return new Promise((res, rej) => { const r = indexedDB.open(DB_NAME, 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
-async function idbGet(k){ try { const db = await idb(); return await new Promise((res, rej) => { const t = db.transaction(STORE, 'readonly').objectStore(STORE).get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch(e) { return null; } }
+let DB_P = null;
+function idb(){
+  if (!DB_P) DB_P = new Promise((res, rej) => {
+    let r;
+    try { r = indexedDB.open(DB_NAME, 1); } catch(e) { DB_P = null; rej(e); return; }
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => { DB_P = null; rej(r.error); };
+    r.onblocked = () => { DB_P = null; rej(new Error('blocked')); };
+  });
+  return DB_P;
+}
+function withTimeout(p, ms){ return Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]); }
+async function idbGet(k){ try { const db = await withTimeout(idb(), 400); if (!db) return null; return await withTimeout(new Promise((res, rej) => { const t = db.transaction(STORE, 'readonly').objectStore(STORE).get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }), 600); } catch(e) { return null; } }
 async function idbPut(k, v){ const db = await idb(); return new Promise((res, rej) => { const t = db.transaction(STORE, 'readwrite').objectStore(STORE).put(v, k); t.onsuccess = () => res(); t.onerror = () => rej(t.error); }); }
 async function idbKeys(){ try { const db = await idb(); return await new Promise((res, rej) => { const t = db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys(); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch(e) { return []; } }
 const IMG_URL = {}, AUD_URL = {};
