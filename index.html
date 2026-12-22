@@ -37,12 +37,6 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
 .pg img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:box-shadow .25s,outline-color .25s;outline:3px solid transparent}
 .pg.now img{outline-color:var(--gold);box-shadow:0 8px 26px -12px rgba(184,135,59,.75)}
 .pg .lbl{position:absolute;inset-inline-start:8px;top:8px;background:rgba(18,68,111,.92);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
-#dlbar .dlin{background:#fff;border:1px solid #d8e6f5;border-radius:14px;padding:10px 12px;margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#dlbar .dltxt{font-size:13px;color:#12446f;flex:1;min-width:180px}
-#dlbar button{background:#1e7fd8;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;cursor:pointer}
-#dlbar .dlprog{flex-basis:100%;height:6px;background:#e8f0fa;border-radius:6px;overflow:hidden}
-#dlbar .dlprog i{display:block;height:100%;background:#f59e0b;width:0;transition:width .3s}
-#dlbar .dlok{background:#eaf7ee;border:1px solid #c7e6d2;color:#1b6b3a;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13px}
 .pg .pp{position:absolute;inset-inline-end:8px;top:8px;background:rgba(255,255,255,.94);color:#12446f;border:1px solid rgba(18,68,111,.25);font-size:12px;border-radius:8px;padding:3px 9px;font-family:inherit;cursor:pointer}
 .pg.now .pp{background:var(--gold);color:#fff;border-color:transparent}
 .pg.now .lbl{background:var(--gold)}
@@ -84,7 +78,6 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
   <div class="wrap">
     <div class="off" id="offbar"><b>محفوظ جوّه التطبيق</b> — يشتغل من غير نت خالص</div>
     <input id="q" placeholder="دوّر على سورة" autocomplete="off">
-    <div id="dlbar"></div>
     <div id="cont"></div>
     <div id="list"></div>
   </div>
@@ -383,14 +376,7 @@ async function fetchPageBlob(name){
   if (!BUF[bi]) BUF[bi] = await (await fetch('b' + bi + '.bin')).arrayBuffer();
   return new Blob([BUF[bi].slice(off, off + len)], {type: 'image/webp'});
 }
-function paintDL(){
-  const el = document.getElementById('dlbar'); if (!el) return;
-  if (!DL.total) { el.innerHTML = ''; return; }
-  if (DL.done >= DL.total) { el.innerHTML = '<div class="dlok">✓ كل الشرح محفوظ على الجهاز — يشتغل من غير نت خالص</div>'; return; }
-  const pct = Math.round(DL.done / DL.total * 100);
-  el.innerHTML = '<div class="dlin"><div class="dltxt">بيجهّز الشرح كامل على جهازك — ' + ar(pct) + '٪ (' + ar(DL.done) + ' من ' + ar(DL.total) + ')</div>' +
-    '<div class="dlprog"><i style="width:' + pct + '%"></i></div></div>';
-}
+function paintDL(){ /* silent background prefetch: no UI at all */ }
 async function startDownload(){
   if (DL.running) return;
   DL.running = true; paintDL();
@@ -422,7 +408,7 @@ async function startDownload(){
   paintDL();
 }
 async function dlInit(){
-  if (DIRECT) { const el = document.getElementById('dlbar'); if (el) el.innerHTML = ''; return; }
+  if (DIRECT) return;
   const files = dlFiles();
   DL.total = files.length;
   const have = new Set(await idbKeys());
