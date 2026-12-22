@@ -1,4 +1,4 @@
-# trigger: v1.4 zoom+ink+back+ui 2026-12-22g
+# trigger: v1.4 zoom+ink+back+ui 2026-12-22h
 name: build-apk
 on:
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             D="apk/app/src/main/res/mipmap-${d%%:*}"; S="${d##*:}"
             mkdir -p "$D"
-            convert icon-512.png -resize "${S}x${S}" "$D/ic_launcher.png"
+            convert icon-512.png -resize "${S}x${S}" "$D/ic_launcher.png" 2>/dev/null || ffmpeg -y -loglevel error -i icon-512.png -vf scale="${S}:${S}" "$D/ic_launcher.png" || cp icon-512.png "$D/ic_launcher.png"
           done
           cat > apk/app/src/main/AndroidManifest.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
