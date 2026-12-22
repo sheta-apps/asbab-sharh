@@ -1,4 +1,4 @@
-# trigger: v1.5 deep links 2026-12-22i
+# trigger: v1.6 ogg-only apk 2026-12-22k
 name: build-apk
 on:
   workflow_dispatch:
@@ -173,7 +173,7 @@ jobs:
         run: |
           set -e
           mkdir -p apk/app/src/main/assets/www
-          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' --exclude 'ci' --exclude '*.java' --exclude '*.sh' --exclude '*.py' --exclude '*.jks' --exclude 'apk-trigger.yml' --exclude 'STATE.md' --exclude '*.webp' --exclude 'README.md' --exclude 'web' ./ apk/app/src/main/assets/www/
+          rsync -a --exclude '.git' --exclude 'apk' --exclude '.github' --exclude 'ci' --exclude '*.java' --exclude '*.sh' --exclude '*.py' --exclude '*.jks' --exclude 'apk-trigger.yml' --exclude 'STATE.md' --exclude '*.webp' --exclude 'README.md' --exclude '*.mp3' ./ apk/app/src/main/assets/www/
           du -sh apk/app/src/main/assets/www
           ls apk/app/src/main/assets/www | wc -l
       - name: Expand page images
@@ -189,7 +189,7 @@ jobs:
           cd apk
           rm -rf build && mkdir -p build/compiled build/classes build/gen
           "$BT/aapt2" compile --dir app/src/main/res -o build/compiled/res.zip
-          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 15 --version-name 1.5
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 16 --version-name 1.6
           javac -source 8 -target 8 -classpath "$PLAT" -d build/classes $(find build/gen app/src/main/java -name '*.java')
           "$BT/d8" --lib "$PLAT" --min-api 23 --output build $(find build/classes -name '*.class')
           (cd build && zip -q -j base.apk classes.dex)
