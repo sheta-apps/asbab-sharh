@@ -1,4 +1,4 @@
-# trigger: v1.4 zoom+ink+back+ui 2026-12-22h
+# trigger: v1.5 deep links 2026-12-22i
 name: build-apk
 on:
   workflow_dispatch:
@@ -48,6 +48,18 @@ jobs:
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
                           <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                      <intent-filter android:autoVerify="true">
+                          <action android:name="android.intent.action.VIEW"/>
+                          <category android:name="android.intent.category.DEFAULT"/>
+                          <category android:name="android.intent.category.BROWSABLE"/>
+                          <data android:scheme="https" android:host="sheta-apps.github.io" android:pathPrefix="/asbab-sharh"/>
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.intent.action.VIEW"/>
+                          <category android:name="android.intent.category.DEFAULT"/>
+                          <category android:name="android.intent.category.BROWSABLE"/>
+                          <data android:scheme="asbab"/>
                       </intent-filter>
                   </activity>
                   <service android:name=".KeepAliveService" android:exported="false"/>
@@ -177,7 +189,7 @@ jobs:
           cd apk
           rm -rf build && mkdir -p build/compiled build/classes build/gen
           "$BT/aapt2" compile --dir app/src/main/res -o build/compiled/res.zip
-          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 14 --version-name 1.4
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 15 --version-name 1.5
           javac -source 8 -target 8 -classpath "$PLAT" -d build/classes $(find build/gen app/src/main/java -name '*.java')
           "$BT/d8" --lib "$PLAT" --min-api 23 --output build $(find build/classes -name '*.class')
           (cd build && zip -q -j base.apk classes.dex)
