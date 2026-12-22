@@ -1,4 +1,4 @@
-# trigger: v1.6 ogg-only apk 2026-12-22L
+# trigger: v1.6 label 2026-12-22M
 name: build-apk
 on:
   workflow_dispatch:
