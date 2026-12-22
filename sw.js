@@ -1,4 +1,4 @@
-const CACHE = 'asbab-v3-20261222105354';
+const CACHE = 'asbab-v3-20261222105745';
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -12,6 +12,14 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
   if (/\.(mp3|bin|webp)$/.test(u.pathname)) return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).then(r => {
+      const copy = r.clone();
+      caches.open(CACHE).then(c => c.put('index.html', copy)).catch(() => {});
+      return r;
+    }).catch(() => caches.match('index.html')));
+    return;
+  }
   e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => {
     if (r) return r;
     return fetch(e.request).then(resp => {
