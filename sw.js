@@ -1,4 +1,4 @@
-const CACHE = 'asbab-v3-20261222111109';
+const CACHE = 'asbab-v3-20261222111708';
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', e => {
   self.skipWaiting();

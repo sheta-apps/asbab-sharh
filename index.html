@@ -241,7 +241,8 @@ async function open(s){
     wrap.innerHTML = '<div class="lbl">صفحة ' + ar(i+1) + '</div>' + chip + '<img data-name="' + s.pagesList[i] + '" alt="صفحة ' + (i+1) + '">';
     const ppb = wrap.querySelector('.pp');
     if (ppb) ppb.onclick = ev => { ev.stopPropagation(); if (!s.audio || mIdx < 0) return; seekGlobal(marks[mIdx][0] + 0.05); au.play().catch(()=>{}); paint(); };
-    IO.observe(wrap);
+    const _im = wrap.querySelector('img');
+    pageURL(s.pagesList[i]).then(u => { if (u && _im) _im.src = u; }).catch(()=>{});
     let ty = 0, lastTap = 0;
     wrap.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
     wrap.onclick = e => {
