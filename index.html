@@ -90,9 +90,9 @@ header.top p{margin:4px 0 0;font-size:14px;opacity:.9}
     <div class="pc" id="rpage"></div>
   </div>
   <div class="pages" id="pages"></div>
-  <div class="resume" id="resume">
+  <div class="resume" id="resume" style="display:none">
     <span id="rtext"></span>
-    <button id="rgo">كمّل</button>
+    <button id="rgo">تشغيل</button>
     <button class="x" id="rx">✕</button>
   </div>
   <div class="player" id="player">
@@ -198,14 +198,14 @@ function renderHome(filter){
     d.onclick = () => open(s);
     box.appendChild(d);
   });
-  const last = localStorage.getItem('asb2:last');
+  const last = null;
   const cc = document.getElementById('cont');
   if (last) {
     const s = DATA.surahs.find(x => x.id === last);
     const pos = s ? +(localStorage.getItem(key(s.id)) || 0) : 0;
     if (s && s.audio && pos > 8) {
       cc.classList.add('on');
-      cc.innerHTML = '<div class="pb">▶</div><div><b>كمّل استماعك — ' + s.name + '</b><small>واقف عند ' + mmss(pos) + '</small></div>';
+      cc.innerHTML = '';
       cc.onclick = () => open(s);
       return;
     }
@@ -272,7 +272,7 @@ async function open(s){
   }
   const saved = +(localStorage.getItem(key(s.id)) || 0);
   document.getElementById('resume').classList.remove('on');
-  if (hasAudio && saved > 8 && saved < s.dur - 8) {
+  if (false && hasAudio && saved > 8 && saved < s.dur - 8) {
     document.getElementById('rtext').textContent = 'هتكمل من ' + mmss(saved) + '؟';
     document.getElementById('resume').classList.add('on');
     document.getElementById('rgo').onclick = () => {
