@@ -144,13 +144,23 @@ async function pageURL(name){
   if (!BUF[bi]) BUF[bi] = await (await fetch('b' + bi + '.bin')).arrayBuffer();
   return URL.createObjectURL(new Blob([BUF[bi].slice(off, off + len)], {type: 'image/webp'}));
 }
+let AUD_KEYS = null;
+async function primeAudioKeys(){ try { const ks = await idbKeys(); AUD_KEYS = new Set(ks.filter(k => String(k).indexOf('a:') === 0)); } catch(e) { AUD_KEYS = new Set(); } }
 async function audioURL(file){
   if (AUD_URL[file]) return AUD_URL[file];
-  const b = await idbGet('a:' + file);
-  if (b) { AUD_URL[file] = URL.createObjectURL(b); return AUD_URL[file]; }
+  if (!AUD_KEYS) { try { await primeAudioKeys(); } catch(e) {} }
+  if (AUD_KEYS && AUD_KEYS.has('a:' + file)) {
+    const b = await idbGet('a:' + file);
+    if (b) { AUD_URL[file] = URL.createObjectURL(b); return AUD_URL[file]; }
+  }
   return file;
 }
 let cur = null, marks = [], autoScroll = true, lastUserScroll = 0, saveTimer = null, partIdx = 0, PARTS = [], IO = null;
+au.addEventListener('error', () => {
+  const f = PARTS[partIdx] && PARTS[partIdx].file;
+  const src = au.getAttribute('src') || '';
+  if (f && src.indexOf('blob:') === 0) { delete AUD_URL[f]; au.src = f; au.play().catch(()=>{}); }
+});
 
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return '\u202A' + ar(Math.floor(s/60)) + ':' + ar(String(s%60).padStart(2,'0')) + '\u202C'; };
@@ -344,7 +354,12 @@ au.addEventListener('ended', () => { if (!nextPart()) { setPlayIcon(false); save
 window.addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
-document.getElementById('play').onclick = () => { if (au.paused) au.play().catch(()=>{}); else au.pause(); };
+document.getElementById('play').onclick = () => {
+  if (au.paused) {
+    if (!au.getAttribute('src') && PARTS[partIdx]) { audioURL(PARTS[partIdx].file).then(u => { au.src = u; au.play().catch(()=>{}); }); return; }
+    au.play().catch(()=>{});
+  } else au.pause();
+};
 document.getElementById('b15').onclick = () => { seekGlobal(Math.max(0, gTime() - 15)); paint(); };
 document.getElementById('f15').onclick = () => { seekGlobal(Math.min((cur && cur.dur) || 0, gTime() + 15)); paint(); };
 document.getElementById('rng').oninput = e => { const d = (cur && cur.dur) || au.duration || 0; if (d) { seekGlobal((e.target.value / 1000) * d); paint(); } };
@@ -421,7 +436,7 @@ async function dlInit(){
 
 renderHome();
 document.getElementById('q').oninput = e => renderHome(e.target.value);
-dlInit();
+primeAudioKeys().then(dlInit);
 try { const _p = new URLSearchParams(location.search); if (_p.get('open')) { const s0 = DATA.surahs.find(x => x.id === _p.get('open')); if (s0) setTimeout(() => open(s0), 60); } } catch(e) {}
 
 if ('serviceWorker' in navigator) {
