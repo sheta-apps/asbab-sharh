@@ -1,4 +1,4 @@
-# trigger: opus web + exclude web 2026-12-22e
+# trigger: v1.4 zoom+ink+back+ui 2026-12-22g
 name: build-apk
 on:
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             D="apk/app/src/main/res/mipmap-${d%%:*}"; S="${d##*:}"
             mkdir -p "$D"
-            convert -size "${S}x${S}" xc:'#12446f' -fill '#f59e0b' -draw "polygon $((S/2)),$((S/6)) $((S*5/6)),$((S/2)) $((S/2)),$((S*5/6)) $((S/6)),$((S/2))" "$D/ic_launcher.png" 2>/dev/null || python3 -c "import struct,zlib;size=int('$S');path='$D/ic_launcher.png';raw=b''.join(b'\x00'+bytes((18,68,111))*size for _ in range(size));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff);open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',size,size,8,2,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))"
+            convert icon-512.png -resize "${S}x${S}" "$D/ic_launcher.png"
           done
           cat > apk/app/src/main/AndroidManifest.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
@@ -65,14 +65,18 @@ jobs:
           cat > apk/app/src/main/java/com/sheta/asbab/MainActivity.java <<'JAVA'
           package com.sheta.asbab;
           import android.app.Activity;
+          import android.app.AlertDialog;
+          import android.content.DialogInterface;
           import android.content.Intent;
           import android.os.Build;
           import android.os.Bundle;
+          import android.webkit.ValueCallback;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           public class MainActivity extends Activity {
               private WebView web;
+              private boolean asking = false;
               @Override protected void onCreate(Bundle b) {
                   super.onCreate(b);
                   web = new WebView(this);
@@ -87,16 +91,41 @@ jobs:
                   s.setAllowUniversalAccessFromFileURLs(true);
                   s.setLoadWithOverviewMode(true);
                   s.setUseWideViewPort(true);
+                  s.setBuiltInZoomControls(false);
+                  s.setDisplayZoomControls(false);
                   web.setWebViewClient(new WebViewClient());
-                  web.setBackgroundColor(0xFFF2F6FB);
+                  web.setBackgroundColor(0xFFF4F7FB);
                   setContentView(web);
                   web.loadUrl("file:///android_asset/www/index.html");
                   startService(new Intent(this, KeepAliveService.class));
                   if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
               }
               @Override public void onBackPressed() {
-                  if (web != null && web.canGoBack()) { web.goBack(); return; }
-                  super.onBackPressed();
+                  if (web == null) { askQuit(); return; }
+                  web.evaluateJavascript("(function(){try{return (window.appBack && window.appBack()) ? 'true' : 'false';}catch(e){return 'false';}})()",
+                      new ValueCallback<String>() {
+                          @Override public void onReceiveValue(String v) {
+                              if (v != null && v.indexOf("true") > -1) return;
+                              askQuit();
+                          }
+                      });
+              }
+              private void askQuit() {
+                  if (asking) return;
+                  asking = true;
+                  new AlertDialog.Builder(this)
+                      .setTitle(getString(R.string.app_name))
+                      .setMessage("تحب تقفل التطبيق؟")
+                      .setPositiveButton("أيوه، اقفل", new DialogInterface.OnClickListener() {
+                          public void onClick(DialogInterface d, int w) { asking = false; stopService(new Intent(MainActivity.this, KeepAliveService.class)); finish(); }
+                      })
+                      .setNegativeButton("لأ، رجّعني", new DialogInterface.OnClickListener() {
+                          public void onClick(DialogInterface d, int w) { asking = false; d.dismiss(); }
+                      })
+                      .setOnCancelListener(new DialogInterface.OnCancelListener() {
+                          public void onCancel(DialogInterface d) { asking = false; }
+                      })
+                      .show();
               }
           }
           JAVA
@@ -148,7 +177,7 @@ jobs:
           cd apk
           rm -rf build && mkdir -p build/compiled build/classes build/gen
           "$BT/aapt2" compile --dir app/src/main/res -o build/compiled/res.zip
-          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 1 --version-name 1.0
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets --java build/gen build/compiled/res.zip --min-sdk-version 23 --target-sdk-version 33 --version-code 14 --version-name 1.4
           javac -source 8 -target 8 -classpath "$PLAT" -d build/classes $(find build/gen app/src/main/java -name '*.java')
           "$BT/d8" --lib "$PLAT" --min-api 23 --output build $(find build/classes -name '*.class')
           (cd build && zip -q -j base.apk classes.dex)
