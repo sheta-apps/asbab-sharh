@@ -388,10 +388,8 @@ function paintDL(){
   if (!DL.total) { el.innerHTML = ''; return; }
   if (DL.done >= DL.total) { el.innerHTML = '<div class="dlok">✓ كل الشرح محفوظ على الجهاز — يشتغل من غير نت خالص</div>'; return; }
   const pct = Math.round(DL.done / DL.total * 100);
-  el.innerHTML = '<div class="dlin"><div class="dltxt">تحميل الشرح كامل أوفلاين: ' + ar(DL.done) + ' من ' + ar(DL.total) + ' ملف (' + ar(pct) + '٪)</div>' +
-    (DL.running ? '<div class="dltxt" style="flex:0">جاري التحميل…</div>' : '<button id="dlgo">تحميل الكل</button>') +
+  el.innerHTML = '<div class="dlin"><div class="dltxt">بيجهّز الشرح كامل على جهازك — ' + ar(pct) + '٪ (' + ar(DL.done) + ' من ' + ar(DL.total) + ')</div>' +
     '<div class="dlprog"><i style="width:' + pct + '%"></i></div></div>';
-  const b = document.getElementById('dlgo'); if (b) b.onclick = startDownload;
 }
 async function startDownload(){
   if (DL.running) return;
@@ -430,7 +428,7 @@ async function dlInit(){
   DL.done = files.filter(f => have.has(f.k)).length;
   paintDL();
   let flag = ''; try { flag = localStorage.getItem('asb2:dl') || ''; } catch(e) {}
-  if (DL.done < DL.total && (flag || location.search.indexOf('dl=1') > -1) && navigator.onLine) startDownload();
+  if (DL.done < DL.total && navigator.onLine) startDownload();
 }
 
 renderHome();
