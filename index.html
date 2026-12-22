@@ -460,7 +460,7 @@ async function dlInit(){
 }
 
 /* ===== pinch-zoom + ink layer (v1.4) ===== */
-const APP_VER = '1.4';
+const APP_VER = '1.6';
 let MODE = '';        /* '' | 'pen' | 'hl' | 'eraser' */
 let MK_LAST = null;   /* last page touched */
 const PT = new Map();
@@ -663,7 +663,7 @@ document.addEventListener('gesturechange', e => e.preventDefault());
 })();
 (function ver(){
   const v = document.getElementById('ver');
-  if (v) v.textContent = 'الإصدار ١٫٤';
+  if (v) v.textContent = 'الإصدار ١٫٦';
 })();
 
 renderHome();
