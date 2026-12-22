@@ -422,6 +422,7 @@ async function startDownload(){
   paintDL();
 }
 async function dlInit(){
+  if (DIRECT) { const el = document.getElementById('dlbar'); if (el) el.innerHTML = ''; return; }
   const files = dlFiles();
   DL.total = files.length;
   const have = new Set(await idbKeys());
