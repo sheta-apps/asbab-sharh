@@ -1,4 +1,4 @@
-# trigger: v1.6 label 2026-12-22M
+# trigger: v2 explanation audio 2026-12-23
 name: build-apk
 on:
   workflow_dispatch:
