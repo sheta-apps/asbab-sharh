@@ -1,4 +1,4 @@
-# trigger: v2 explanation audio 2026-12-23
+# trigger: v2 explanation audio rebuild 2026-12-23T1224
 name: build-apk
 on:
   workflow_dispatch:
